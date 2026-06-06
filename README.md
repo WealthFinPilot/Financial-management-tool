@@ -1,4 +1,4 @@
-# WealthFinPilot
+# Financial DashBoard
 
 **Personal finance management tool — Excel / VBA**
 
