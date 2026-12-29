@@ -2,9 +2,11 @@
 
 An Excel workbook that turns bank exports into a yearly budget, a spending dashboard and a retirement savings plan.
 
+Find this project on my portfolio: **[WealthFinPilot](https://sebastienoger.ca/projets/financial-management-tool)**
+
 <img src="docs/dashboard-main.png" alt="WealthFinPilot dashboard: balance, spending by category, monthly charts and retirement projection" width="100%">
 
-[Watch the 1-minute tour](https://youtu.be/nTWMh1e4jyk) · [Project page](https://sebastienoger.ca/projets/financial-management-tool) · [Download the workbook](WealthFinPilot_v3.0.xlsm)
+[Watch the 1-minute tour](https://youtu.be/nTWMh1e4jyk) · [Download the workbook](WealthFinPilot_v3.0.xlsm)
 
 **5** interface languages · **3** retirement strategies compared · up to **99** subcategories
 
@@ -77,6 +79,6 @@ The workbook comes with placeholder categories and near-zero amounts. The figure
 
 ## Contact
 
-Questions and suggestions are welcome in the [issues](https://github.com/WealthFinPilot/Financial-management-tool/issues) or through [my website](https://sebastienoger.ca/contact).
+Questions and suggestions are welcome in the [issues](https://github.com/WealthFinPilot/Financial-management-tool/issues) or on LinkedIn: [Sébastien Oger](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382).
 
 Released under the [MIT License](LICENSE).
