@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="From bank export to dashboard in five steps">
+<rect width="1200" height="170" rx="14" fill="#0b1114"/>
+<rect x="20" y="38" width="208" height="94" rx="12" fill="#000" stroke="#aadcd7" stroke-width="2"/><text x="124" y="80" fill="#fff" font-size="21" font-weight="600" text-anchor="middle">Bank export</text><text x="124" y="108" fill="#aadcd7" font-size="14" text-anchor="middle">or form entry</text>
+<path d="M232 85h16m-7-6l7 6l-7 6" fill="none" stroke="#02c7b3" stroke-width="2.5"/>
+<rect x="256" y="38" width="208" height="94" rx="12" fill="#000" stroke="#aadcd7" stroke-width="2"/><text x="360" y="80" fill="#fff" font-size="21" font-weight="600" text-anchor="middle">Categorise</text><text x="360" y="108" fill="#aadcd7" font-size="14" text-anchor="middle">one line at a time</text>
+<path d="M468 85h16m-7-6l7 6l-7 6" fill="none" stroke="#02c7b3" stroke-width="2.5"/>
+<rect x="492" y="38" width="208" height="94" rx="12" fill="#000" stroke="#aadcd7" stroke-width="2"/><text x="596" y="80" fill="#fff" font-size="21" font-weight="600" text-anchor="middle">Single table</text><text x="596" y="108" fill="#aadcd7" font-size="14" text-anchor="middle">monthly totals</text>
+<path d="M704 85h16m-7-6l7 6l-7 6" fill="none" stroke="#02c7b3" stroke-width="2.5"/>
+<rect x="728" y="38" width="208" height="94" rx="12" fill="#000" stroke="#aadcd7" stroke-width="2"/><text x="832" y="80" fill="#fff" font-size="21" font-weight="600" text-anchor="middle">Budget and plan</text><text x="832" y="108" fill="#aadcd7" font-size="14" text-anchor="middle">two budgets, three strategies</text>
+<path d="M940 85h16m-7-6l7 6l-7 6" fill="none" stroke="#02c7b3" stroke-width="2.5"/>
+<rect x="964" y="38" width="208" height="94" rx="12" fill="#000" stroke="#aadcd7" stroke-width="2"/><text x="1068" y="80" fill="#fff" font-size="21" font-weight="600" text-anchor="middle">Dashboard</text><text x="1068" y="108" fill="#aadcd7" font-size="14" text-anchor="middle">charts and gauges</text>
+</svg>
