@@ -1,6 +1,6 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} SETEP 
-   Caption         =   "Plannifiez vos stratégies"
+   Caption         =   "Plannifiez vos stratÃ©gies"
    ClientHeight    =   6540
    ClientLeft      =   112
    ClientTop       =   448
@@ -13,13 +13,14 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+
 Public TbWEP, DTEP, tbh, tbCCY As ListObject
 Public SAB, m, EPM, r1, r2, r3, YrY, FIRE_Number1, FIRE_Number2, FIRE_Number3, Withdrawal, Tolerance, Deposit, MonthlyDeposit, CurrentWithdrawal, Capital1, Capital2, Capital3 As Double
 Public A, Q, RT, CT, FT, t, BC, i, j, ER, MaxIterations, IterationCount, n, CheckYear, MissingYears1, MissingYears2, MissingYears3 As Integer
 Public VSB, Vm, VEPM, VS1, VS2, VS3, VS4, VRIF, VWM As Variant
 Public MySB, Mym, MyEPM, MyS1, MyS2, MyS3, MyS4, MyRIF, MyWM As String
 Public FRow As Range
-Public Année, CRY, localDec, altDec, vbaSep As String
+Public AnnÃ©e, CRY, localDec, altDec, vbaSep As String
 Public chartObj As ChartObject
 Public dataLabel As dataLabel
 Public series1, series2, series3, series11, series22, series33 As Series
@@ -51,9 +52,7 @@ If Me.CHKWM.value = True Then
     Exit Sub
     Else
     VSB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSB = Replace(VSB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSB = Replace(VSB, altDec, vbaSep)
     VSB = Trim(VSB)
     If IsNumeric(VSB) Then
     SAB = CDbl(VSB)
@@ -135,9 +134,7 @@ ER = 0
     ER = 1
     Else
     VSAB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSAB = Replace(VSAB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSAB = Replace(VSAB, altDec, vbaSep)
     VSAB = Trim(VSAB)
     If IsNumeric(VSAB) Then
     SAB = CDbl(VSAB)
@@ -151,9 +148,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -167,9 +162,7 @@ ER = 0
     EPM = 0
     Else
     VEPM = Replace(Me.MEP.value, localDec, altDec)
-    If vbaSep = "." Then
-    VEPM = Replace(VEPM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VEPM = Replace(VEPM, altDec, vbaSep)
     VEPM = Trim(VEPM)
     If IsNumeric(VEPM) Then
     EPM = CDbl(VEPM)
@@ -193,9 +186,7 @@ ER = 0
     ER = 1
     Else
     VS1 = Replace(Me.S1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS1 = Replace(VS1, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS1 = Replace(VS1, altDec, vbaSep)
     VS1 = Trim(VS1)
     If IsNumeric(VS1) Then
     r1 = CDbl(VS1)
@@ -211,9 +202,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -229,9 +218,7 @@ ER = 0
     ER = 1
     Else
     VS3 = Replace(Me.S3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS3 = Replace(VS3, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS3 = Replace(VS3, altDec, vbaSep)
     VS3 = Trim(VS3)
     If IsNumeric(VS3) Then
     r3 = CDbl(VS3)
@@ -247,9 +234,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -265,9 +250,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -283,9 +266,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -484,9 +465,7 @@ ER = 0
     ER = 1
     Else
     VSAB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSAB = Replace(VSAB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSAB = Replace(VSAB, altDec, vbaSep)
     VSAB = Trim(VSAB)
     If IsNumeric(VSAB) Then
     SAB = CDbl(VSAB)
@@ -500,9 +479,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -516,9 +493,7 @@ ER = 0
     EPM = 0
     Else
     VEPM = Replace(Me.MEP.value, localDec, altDec)
-    If vbaSep = "." Then
-    VEPM = Replace(VEPM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VEPM = Replace(VEPM, altDec, vbaSep)
     VEPM = Trim(VEPM)
     If IsNumeric(VEPM) Then
     EPM = CDbl(VEPM)
@@ -542,9 +517,7 @@ ER = 0
     ER = 1
     Else
     VS1 = Replace(Me.S1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS1 = Replace(VS1, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS1 = Replace(VS1, altDec, vbaSep)
     VS1 = Trim(VS1)
     If IsNumeric(VS1) Then
     r1 = CDbl(VS1)
@@ -560,9 +533,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -578,9 +549,7 @@ ER = 0
     ER = 1
     Else
     VS3 = Replace(Me.S3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS3 = Replace(VS3, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS3 = Replace(VS3, altDec, vbaSep)
     VS3 = Trim(VS3)
     If IsNumeric(VS3) Then
     r3 = CDbl(VS3)
@@ -596,9 +565,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -614,9 +581,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -632,9 +597,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -855,9 +818,7 @@ ER = 0
     ER = 1
     Else
     VSB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSB = Replace(VSB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSB = Replace(VSB, altDec, vbaSep)
     VSB = Trim(VSB)
     If IsNumeric(VSB) Then
     SAB = CDbl(VSB)
@@ -871,9 +832,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -889,9 +848,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -907,9 +864,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -925,9 +880,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -943,9 +896,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -1142,9 +1093,7 @@ ER = 0
     ER = 1
     Else
     VSB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSB = Replace(VSB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSB = Replace(VSB, altDec, vbaSep)
     VSB = Trim(VSB)
     If IsNumeric(VSB) Then
     SAB = CDbl(VSB)
@@ -1158,9 +1107,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -1176,9 +1123,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -1194,9 +1139,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -1212,9 +1155,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -1230,9 +1171,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -1491,9 +1430,7 @@ ER = 0
     ER = 1
     Else
     VSB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSB = Replace(VSB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSB = Replace(VSB, altDec, vbaSep)
     VSB = Trim(VSB)
     If IsNumeric(VSB) Then
     SAB = CDbl(VSB)
@@ -1512,9 +1449,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -1533,12 +1468,10 @@ ER = 0
     EPM = 0
     Else
     VMEPM = Replace(Me.MEP.value, localDec, altDec)
-    If vbaSep = "." Then
-    VMEPM = Replace(VMEPM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VMEPM = Replace(VMEPM, altDec, vbaSep)
     VMEPM = Trim(VMEPM)
     If IsNumeric(VMEPM) Then
-    EPM = CDbl(VEPM)
+    EPM = CDbl(VMEPM)
     If ER = 0 Then
     TbWEP.ListColumns("MEP").DataBodyRange(1, 1).value = EPM
     TbWEP.ListColumns("MEP").DataBodyRange(2, 1).value = EPM
@@ -1564,9 +1497,7 @@ ER = 0
     ER = 1
     Else
     VS1 = Replace(Me.S1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS1 = Replace(VS1, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS1 = Replace(VS1, altDec, vbaSep)
     VS1 = Trim(VS1)
     If IsNumeric(VS1) Then
     r1 = CDbl(VS1)
@@ -1585,9 +1516,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -1606,9 +1535,7 @@ ER = 0
     ER = 1
     Else
     VS3 = Replace(Me.S3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS3 = Replace(VS3, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS3 = Replace(VS3, altDec, vbaSep)
     VS3 = Trim(VS3)
     If IsNumeric(VS3) Then
     r3 = CDbl(VS3)
@@ -1627,9 +1554,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -1650,9 +1575,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -1673,9 +1596,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -1703,7 +1624,7 @@ ER = 0
     LibR = ThisWorkbook.Sheets("Library").Range("A174").value
     Me.Caption = LibR
     
-                       Set FRow = DTEP.ListColumns(Année).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+                       Set FRow = DTEP.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
                        On Error Resume Next
                        If Not FRow Is Nothing Then
                        SRow = FRow.Row
@@ -1713,9 +1634,9 @@ ER = 0
                        Exit Sub
                        End If
                        
-    DTEP.ListColumns("Stratégie1").DataBodyRange.ClearContents
-    DTEP.ListColumns("Stratégie2").DataBodyRange.ClearContents
-    DTEP.ListColumns("Stratégie3").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie1").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie2").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie3").DataBodyRange.ClearContents
                        
     r1 = (r1 / 100)
     r2 = (r2 / 100)
@@ -1750,9 +1671,9 @@ ER = 0
     FIRE_Number2 = m
     FIRE_Number3 = m
     
-    DTEP.ListColumns("Stratégie1").DataBodyRange(SRow - 1, 1).value = FIRE_Number1
-    DTEP.ListColumns("Stratégie2").DataBodyRange(SRow - 1, 1).value = FIRE_Number2
-    DTEP.ListColumns("Stratégie3").DataBodyRange(SRow - 1, 1).value = FIRE_Number3
+    DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow - 1, 1).value = FIRE_Number1
+    DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow - 1, 1).value = FIRE_Number2
+    DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow - 1, 1).value = FIRE_Number3
 
     ' Start with the current accumulated amount
     Withdrawal = Withdrawal / 12
@@ -1765,9 +1686,9 @@ ER = 0
         If CheckYear = 12 Then
            n = n + 1
            CheckYear = 0
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = FIRE_Number1
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = FIRE_Number2
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = FIRE_Number3
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = FIRE_Number1
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = FIRE_Number2
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = FIRE_Number3
            SRow = SRow + 1
         End If
         CheckYear = CheckYear + 1
@@ -1811,19 +1732,19 @@ ER = 0
            n = n + 1
            CheckYear = 0
            If P1 > 0 Then
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = P1
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = P1
            Else
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = ""
            End If
            If P2 > 0 Then
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = P2
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = P2
            Else
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = ""
            End If
            If P3 > 0 Then
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = P3
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = P3
            Else
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = ""
            End If
            SRow = SRow + 1
            
@@ -1951,12 +1872,12 @@ Unload Me
 End Sub
 Private Sub Valider_Click()
 If Me.CheckInf = True Then
-   Validerinf
+   ValiderInf
 ElseIf Me.CheckInf = False Then
    ValiderNoInf
 End If
 End Sub
-Private Sub Validerinf_Click()
+Private Sub ValiderInf()
 Dim LibR As String
 ER = 0
     Me.Strat2.BorderStyle = fmBorderStyleNone
@@ -2037,9 +1958,7 @@ ER = 0
     ER = 1
     Else
     VSB = Replace(Me.SB.value, localDec, altDec)
-    If vbaSep = "." Then
-    VSB = Replace(VSB, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VSB = Replace(VSB, altDec, vbaSep)
     VSB = Trim(VSB)
     If IsNumeric(VSB) Then
     SAB = CDbl(VSB)
@@ -2058,9 +1977,7 @@ ER = 0
     m = 0
     Else
     Vm = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    Vm = Replace(Vm, altDec, Application.International(xlDecimalSeparator))
-    End If
+    Vm = Replace(Vm, altDec, vbaSep)
     Vm = Trim(Vm)
     If IsNumeric(Vm) Then
     m = CDbl(Vm)
@@ -2079,12 +1996,10 @@ ER = 0
     EPM = 0
     Else
     VMEPM = Replace(Me.MEP.value, localDec, altDec)
-    If vbaSep = "." Then
-    VMEPM = Replace(VMEPM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VMEPM = Replace(VMEPM, altDec, vbaSep)
     VMEPM = Trim(VMEPM)
     If IsNumeric(VMEPM) Then
-    EPM = CDbl(VEPM)
+    EPM = CDbl(VMEPM)
     If ER = 0 Then
     TbWEP.ListColumns("MEP").DataBodyRange(1, 1).value = EPM
     TbWEP.ListColumns("MEP").DataBodyRange(2, 1).value = EPM
@@ -2110,9 +2025,7 @@ ER = 0
     ER = 1
     Else
     VS1 = Replace(Me.S1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS1 = Replace(VS1, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS1 = Replace(VS1, altDec, vbaSep)
     VS1 = Trim(VS1)
     If IsNumeric(VS1) Then
     r1 = CDbl(VS1)
@@ -2131,9 +2044,7 @@ ER = 0
     ER = 1
     Else
     VS2 = Replace(Me.S2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS2 = Replace(VS2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS2 = Replace(VS2, altDec, vbaSep)
     VS2 = Trim(VS2)
     If IsNumeric(VS2) Then
     r2 = CDbl(VS2)
@@ -2152,9 +2063,7 @@ ER = 0
     ER = 1
     Else
     VS3 = Replace(Me.S3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS3 = Replace(VS3, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS3 = Replace(VS3, altDec, vbaSep)
     VS3 = Trim(VS3)
     If IsNumeric(VS3) Then
     r3 = CDbl(VS3)
@@ -2173,9 +2082,7 @@ ER = 0
     ER = 1
     Else
     VS4 = Replace(Me.S4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VS4 = Replace(VS4, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VS4 = Replace(VS4, altDec, vbaSep)
     VS4 = Trim(VS4)
     If IsNumeric(VS4) Then
     r4 = CDbl(VS4)
@@ -2196,9 +2103,7 @@ ER = 0
     ER = 1
     Else
     VRIF = Replace(Me.RIF.value, localDec, altDec)
-    If vbaSep = "." Then
-    VRIF = Replace(VRIF, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VRIF = Replace(VRIF, altDec, vbaSep)
     VRIF = Trim(VRIF)
     If IsNumeric(VRIF) Then
     YrY = CDbl(VRIF)
@@ -2219,9 +2124,7 @@ ER = 0
     ER = 1
     Else
     VWM = Replace(Me.WM.value, localDec, altDec)
-    If vbaSep = "." Then
-    VWM = Replace(VWM, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VWM = Replace(VWM, altDec, vbaSep)
     VWM = Trim(VWM)
     If IsNumeric(VWM) Then
     Withdrawal = CDbl(VWM)
@@ -2249,7 +2152,7 @@ ER = 0
     LibR = ThisWorkbook.Sheets("Library").Range("A174").value
     Me.Caption = LibR
     
-                       Set FRow = DTEP.ListColumns(Année).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+                       Set FRow = DTEP.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
                        On Error Resume Next
                        If Not FRow Is Nothing Then
                        SRow = FRow.Row
@@ -2259,9 +2162,9 @@ ER = 0
                        Exit Sub
                        End If
                        
-    DTEP.ListColumns("Stratégie1").DataBodyRange.ClearContents
-    DTEP.ListColumns("Stratégie2").DataBodyRange.ClearContents
-    DTEP.ListColumns("Stratégie3").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie1").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie2").DataBodyRange.ClearContents
+    DTEP.ListColumns("StratÃ©gie3").DataBodyRange.ClearContents
                        
     r1 = (r1 / 100)
     r2 = (r2 / 100)
@@ -2290,9 +2193,9 @@ ER = 0
     FIRE_Number2 = m
     FIRE_Number3 = m
     
-    DTEP.ListColumns("Stratégie1").DataBodyRange(SRow - 1, 1).value = FIRE_Number1
-    DTEP.ListColumns("Stratégie2").DataBodyRange(SRow - 1, 1).value = FIRE_Number2
-    DTEP.ListColumns("Stratégie3").DataBodyRange(SRow - 1, 1).value = FIRE_Number3
+    DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow - 1, 1).value = FIRE_Number1
+    DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow - 1, 1).value = FIRE_Number2
+    DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow - 1, 1).value = FIRE_Number3
 
     ' Start with the current accumulated amount
     Withdrawal = Withdrawal / 12
@@ -2307,9 +2210,9 @@ ER = 0
            EPM = EPM * YrY
            Withdrawal = Withdrawal * YrY
            CheckYear = 0
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = FIRE_Number1
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = FIRE_Number2
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = FIRE_Number3
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = FIRE_Number1
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = FIRE_Number2
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = FIRE_Number3
            SRow = SRow + 1
         End If
         CheckYear = CheckYear + 1
@@ -2354,19 +2257,19 @@ ER = 0
            Withdrawal = Withdrawal * YrY
            CheckYear = 0
            If P1 > 0 Then
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = P1
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = P1
            Else
-           DTEP.ListColumns("Stratégie1").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie1").DataBodyRange(SRow, 1).value = ""
            End If
            If P2 > 0 Then
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = P2
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = P2
            Else
-           DTEP.ListColumns("Stratégie2").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie2").DataBodyRange(SRow, 1).value = ""
            End If
            If P3 > 0 Then
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = P3
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = P3
            Else
-           DTEP.ListColumns("Stratégie3").DataBodyRange(SRow, 1).value = ""
+           DTEP.ListColumns("StratÃ©gie3").DataBodyRange(SRow, 1).value = ""
            End If
            SRow = SRow + 1
            
@@ -2576,12 +2479,12 @@ Me.Valider.Caption = LibR
 
 Set tbCCY = ThisWorkbook.Sheets("WB_Data").ListObjects("tbCCY")
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series1 = chartObj.Chart.SeriesCollection("Stratégie 1")
-Set series2 = chartObj.Chart.SeriesCollection("Stratégie 2")
-Set series3 = chartObj.Chart.SeriesCollection("Stratégie 3")
-Set series11 = chartObj.Chart.SeriesCollection("Stratégie1")
-Set series22 = chartObj.Chart.SeriesCollection("Stratégie2")
-Set series33 = chartObj.Chart.SeriesCollection("Stratégie3")
+Set series1 = chartObj.Chart.SeriesCollection("StratÃ©gie 1")
+Set series2 = chartObj.Chart.SeriesCollection("StratÃ©gie 2")
+Set series3 = chartObj.Chart.SeriesCollection("StratÃ©gie 3")
+Set series11 = chartObj.Chart.SeriesCollection("StratÃ©gie1")
+Set series22 = chartObj.Chart.SeriesCollection("StratÃ©gie2")
+Set series33 = chartObj.Chart.SeriesCollection("StratÃ©gie3")
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 Set DTEP = ThisWorkbook.Sheets("ControlChart").ListObjects("DTEP")
 Me.Tf.value = TbWEP.ListColumns("tf").DataBodyRange(1, 1).value
@@ -2594,7 +2497,7 @@ Me.S1.value = TbWEP.ListColumns("r").DataBodyRange(1, 1).value * 100
 Me.S2.value = TbWEP.ListColumns("r").DataBodyRange(2, 1).value * 100
 Me.S3.value = TbWEP.ListColumns("r").DataBodyRange(3, 1).value * 100
 Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 Me.S4.value = TbWEP.ListColumns("r4").DataBodyRange(1, 1).value * 100
 Me.RIF.value = TbWEP.ListColumns("YrY").DataBodyRange(1, 1).value * 100
 Me.WM.value = TbWEP.ListColumns("W").DataBodyRange(1, 1).value

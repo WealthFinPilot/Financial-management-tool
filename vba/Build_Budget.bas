@@ -1,7 +1,7 @@
 Attribute VB_Name = "Build_Budget"
 Public TbB, tbTP, tbh, REF, tbEx, tb2 As ListObject
 Public wsB, wsAB As Worksheet
-Public Budget, ABName, TbBName, Logx, MontantE, Montant, Année As String
+Public Budget, ABName, TbBName, Logx, MontantE, Montant, AnnÃ©e As String
 
 Sub Budgetisation(BDG)
 Dim rng As Range
@@ -12,12 +12,12 @@ Application.ScreenUpdating = False
 ThisWorkbook.Sheets(Tamp).Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set tbTP = ThisWorkbook.Sheets(Tamp).ListObjects("Tampon" & BDG)
 Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbWbB = ThisWorkbook.Sheets("WB_Data").ListObjects("Budget")
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 Set tbEx = ThisWorkbook.Sheets(Tamp).ListObjects("Extrap" & BDG)
 StartE = 1
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 EndE = tbTP.ListColumns("EndE").DataBodyRange(1, 1).value
 Logx = tbh.ListColumns("Header6").DataBodyRange(1, 1).value
 MontantE = tbh.ListColumns("Header9").DataBodyRange(1, 1).value
@@ -36,11 +36,11 @@ Set TbB = ThisWorkbook.Sheets(BDG).ListObjects(TbBName)
 wsB.Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 
 TbB.DataBodyRange.ClearContents
-TbB.ListColumns(Année).DataBodyRange(0 + 1, 1).value = "Exemple"
+TbB.ListColumns(AnnÃ©e).DataBodyRange(0 + 1, 1).value = "Exemple"
 Set newDataBodyRange = TbB.ListRows(1).Range
 TbB.Resize TbB.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
-tbEx.ListColumns(Année).DataBodyRange(StartE, 1).Resize(EndE, 7).Copy
-TbB.ListColumns(Année).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
+tbEx.ListColumns(AnnÃ©e).DataBodyRange(StartE, 1).Resize(EndE, 7).Copy
+TbB.ListColumns(AnnÃ©e).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
 Application.CutCopyMode = False
 tbEx.ListColumns(MontantE).DataBodyRange.Copy
 TbB.ListColumns(MontantE).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
@@ -69,7 +69,7 @@ SCode = TbB.ListColumns(Logx).DataBodyRange(1, 1).value
                         Exit Sub
                         End If
 
-'Feed Table Global and Table Dépense data----------------------------------------------------------------
+'Feed Table Global and Table DÃ©pense data----------------------------------------------------------------
 Set rng = TbB.ListColumns(Logx).DataBodyRange
 
 dataArr = rng.value

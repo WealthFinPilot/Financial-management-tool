@@ -89,7 +89,7 @@ ThisWorkbook.Sheets("Data Base").Unprotect Password:=ThisWorkbook.Sheets("WB_Dat
 Set tbAn = ThisWorkbook.Sheets("WB_Data").ListObjects("Year")
 An = VBA.DateTime.Year(Date)
 
-                Set FRow = tbAn.ListColumns("Année").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+                Set FRow = tbAn.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                  On Error Resume Next
                  If Not FRow Is Nothing Then
                  Else
@@ -98,9 +98,9 @@ An = VBA.DateTime.Year(Date)
                  Select Case result
                         Case Is = vbYes
                         ANRow = tbAn.ListRows.Count
-                        tbAn.ListColumns("Année").DataBodyRange(ANRow + 1, 1).value = An
+                        tbAn.ListColumns("AnnÃ©e").DataBodyRange(ANRow + 1, 1).value = An
                         'Sort Table tbAn before -------------------------------------------------
-                        Set sortColumn = tbAn.ListColumns("Année").Range
+                        Set sortColumn = tbAn.ListColumns("AnnÃ©e").Range
                         tbAn.Sort.SortFields.Clear
                         tbAn.Sort.Apply
                         tbAn.Sort.SortFields.Add Key:=sortColumn, _
@@ -142,8 +142,8 @@ result = MsgBox(LibR, vbYesNo)
             Set tb1 = ThisWorkbook.Sheets("Input").ListObjects("DataTable")
 
             tb1.DataBodyRange.Clear
-            tb1.ListColumns("Année").DataBodyRange(0 + 1, 1).value = "Exemple"
-            tb1.ListColumns("Année").DataBodyRange(1, 1).Font.color = RGB(255, 255, 255)
+            tb1.ListColumns("AnnÃ©e").DataBodyRange(0 + 1, 1).value = "Exemple"
+            tb1.ListColumns("AnnÃ©e").DataBodyRange(1, 1).Font.color = RGB(255, 255, 255)
             Set newDataBodyRange = tb1.ListRows(1).Range
             tb1.Resize tb1.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
             ThisWorkbook.Sheets("Input").Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value

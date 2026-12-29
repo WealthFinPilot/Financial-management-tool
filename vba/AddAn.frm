@@ -1,6 +1,6 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} AddAn 
-   Caption         =   "Ajouter une année"
+   Caption         =   "Ajouter une annÃ©e"
    ClientHeight    =   3040
    ClientLeft      =   112
    ClientTop       =   448
@@ -30,14 +30,14 @@ If Year <> "" Then
         valueLength = Len(Year)
           If valueLength = 4 Then
              ANRow = tbAn.ListRows.Count
-             Set FRow = tbAn.ListColumns("Année").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+             Set FRow = tbAn.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                  On Error Resume Next
                  If Not FRow Is Nothing Then
                     LibR = ThisWorkbook.Sheets("Library").Range("A226").value
                     MsgBox (LibR), vbOKOnly
                     Exit Sub
                  Else
-                 tbAn.ListColumns("Année").DataBodyRange(ANRow + 1, 1).value = Year
+                 tbAn.ListColumns("AnnÃ©e").DataBodyRange(ANRow + 1, 1).value = Year
                  
                  Me.Hide
                  Exit Sub

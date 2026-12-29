@@ -1,12 +1,12 @@
 Attribute VB_Name = "Triage"
-Public tb1, tb2, tby, tbm, tbC, tbline, tbh, REF, TbBudget, TbB1, TbB2, tbRefin, tbLmmmm, DTEP As ListObject
+Public tb1, tb2, tby, tbm, tbC, tbline, tbh, REF, TbBudget, TbB1, TbB2, tbRefin, tbLmmmm As ListObject
 Public cat1d As ListObject
 Public cat1i As ListObject
 Public Max, Mini, X, Code, CodeB1, CodeB2, SCode, Start, Nb As Long
 Public FRow, datarray, FRowB1, FRowB2 As Range
 Public Year, NY, LastYear, CheckCode, integerm As Integer
 Public YRow, YCode As Variant
-Public Année, Logx, Cat_1, Monthvalue, Mois, StrCode, monthnumber, REP, SliceY1, SliceY2, STRY, STRLY, Expense, SIncome, monthGet, RefCat1, MonthFR, monthstring As String
+Public AnnÃ©e, Logx, Cat_1, Monthvalue, Mois, StrCode, monthnumber, REP, SliceY1, SliceY2, STRY, STRLY, Expense, SIncome, monthGet, RefCat1, MonthFR, monthstring As String
 Public monthdate As Date
 Public slicerCache As slicerCache
 Public Cat2, dataArray, CodeArray As Variant
@@ -28,7 +28,7 @@ Set tb2 = ThisWorkbook.Sheets("Data Base").ListObjects("Master")
 Set tby = ThisWorkbook.Sheets("WB_Data").ListObjects("Year")
 Set tbm = ThisWorkbook.Sheets("WB_Data").ListObjects("Month")
 Set tbC = ThisWorkbook.Sheets("WB_Data").ListObjects("Cat")
-Set cat1d = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set cat1d = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set cat1i = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
 Set tbline = ThisWorkbook.Sheets("WB_Data").ListObjects("Data_Line")
 Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
@@ -39,7 +39,7 @@ Set tbLmmmm = ThisWorkbook.Sheets("Library").ListObjects("tbLibrarymm")
 
 
 'Data entry-------------------------------------------------------------------
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 Mois = tbh.ListColumns("Header2").DataBodyRange(1, 1).value
 Cat_1 = tbh.ListColumns("Header3").DataBodyRange(1, 1).value
 Cat_2 = tbh.ListColumns("Header4").DataBodyRange(1, 1).value
@@ -78,20 +78,20 @@ Select Case CheckCode
        
 Select Case tb1.ListColumns(Cat_1).DataBodyRange(X, 1).value
        Case Is = Expense
-       RefCat1 = "Dépense"
+       RefCat1 = "DÃ©pense"
        Case Is = SIncome
        RefCat1 = "Income"
 End Select
 
 'Reset principal data
-Year = tb1.ListColumns(Année).DataBodyRange(X, 1).value
+Year = tb1.ListColumns(AnnÃ©e).DataBodyRange(X, 1).value
 Monthvalue = tb1.ListColumns(Mois).DataBodyRange(X, 1).value
 Set FRow = tbm.ListColumns("Mois").DataBodyRange.Find(What:=Monthvalue, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                     On Error Resume Next
                         If Not FRow Is Nothing Then
                            YRow = FRow.Row - 1
                            monthGet = tbLmmmm.ListColumns("English").DataBodyRange(YRow, 1).value
-                           MonthFR = tbLmmmm.ListColumns("Français").DataBodyRange(YRow, 1).value
+                           MonthFR = tbLmmmm.ListColumns("FranÃ§ais").DataBodyRange(YRow, 1).value
                         Else
                         Exit Sub
                         End If
@@ -106,13 +106,13 @@ A = 0
 C = 0
 'Check if this is a new year--------------------------------------------------------------------
        On Error Resume Next
-       Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+       Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
            If Not FRow Is Nothing Then
                   YRow = FRow.Row - tbline.DataBodyRange.Row + 1
            Else
                   NY = 1
                   YRow = tbline.ListRows.Count + 1
-                  tbline.ListColumns(Année).DataBodyRange(YRow, 1).value = Year
+                  tbline.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value = Year
                   If Year = ThisWorkbook.Sheets("ControlChart").Range("CM1").value + 1 Then
                   tbline.ListColumns("Solde").DataBodyRange(YRow, 1).value = ThisWorkbook.Sheets("ControlChart").Range("CO4").value
                   tbline.ListColumns("Cible").DataBodyRange(YRow, 1).value = ThisWorkbook.Sheets("ControlChart").Range("CN3").value
@@ -228,8 +228,8 @@ C = 0
 
                                                         'Create new line in tb2------------------------------------------------------------------------
                                                         Max2 = tbh.ListColumns("Max2").DataBodyRange(1, 1).value
-                                                        tb1.ListColumns(Année).DataBodyRange(X, 1).Resize(, 5).Copy
-                                                        tb2.ListColumns(Année).DataBodyRange(Max2 + 1, 1).PasteSpecial Paste:=xlPasteValues
+                                                        tb1.ListColumns(AnnÃ©e).DataBodyRange(X, 1).Resize(, 5).Copy
+                                                        tb2.ListColumns(AnnÃ©e).DataBodyRange(Max2 + 1, 1).PasteSpecial Paste:=xlPasteValues
                                                         Application.CutCopyMode = False
                                                         tb2.ListColumns(Mois).DataBodyRange(Max2 + 1, 1).value = monthdate
                                                         tb2.ListColumns(Logx).DataBodyRange(Max2 + 1, 1).value = SCode
@@ -299,28 +299,21 @@ Resort
 
 If NY = 1 Then
 ThisWorkbook.RefreshAll
-Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_Année")
+Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_AnnÃ©e")
 slicerCache.ClearManualFilter
-SliceY1 = "[Master_1].[Année].&[" & Year & "]"
+SliceY1 = "[Master_1].[AnnÃ©e].&[" & Year & "]"
 slicerCache.VisibleSlicerItemsList = Array(SliceY1)
-Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_Année4")
+Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_AnnÃ©e4")
 slicerCache.ClearManualFilter
 LastYear = Year - 1
-SliceY2 = "[Master_1].[Année].&[" & LastYear & "]"
+SliceY2 = "[Master_1].[AnnÃ©e].&[" & LastYear & "]"
 slicerCache.VisibleSlicerItemsList = Array(SliceY1, SliceY2)
-Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_Année2")
+Set slicerCache = ThisWorkbook.SlicerCaches("Slicer_AnnÃ©e2")
 slicerCache.ClearManualFilter
 slicerCache.VisibleSlicerItemsList = Array(SliceY1, SliceY2)
 
 End If
 
-Set DTEP = ThisWorkbook.Sheets("ControlChart").ListObjects("DTEP")
-On Error Resume Next
-Set FRow = DTEP.ListColumns("Année").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole, SearchDirection:=xlPrevious, SearchOrder:=xlByRows)
-    If Not FRow Is Nothing Then
-    YRow = FRow.Row - 1
-    DTEP.ListColumns("TTEP").DataBodyRange(YRow, 1).value = ThisWorkbook.Sheets("ControlChart").Range("FL3").value
-    End If
 Application.ScreenUpdating = True
 End Sub
 Sub Template()
@@ -347,7 +340,7 @@ Dim StrCodetemp As String
 For i = Mini To Max
     StrCodetemp = Format(tb2.ListColumns(Logx).DataBodyRange(i, 1).value, "00")
     SCodetemp = Year & monthnumber & StrCodetemp
-    tb2.ListColumns(Année).DataBodyRange(i, 1).value = Year
+    tb2.ListColumns(AnnÃ©e).DataBodyRange(i, 1).value = Year
     tb2.ListColumns(Mois).DataBodyRange(i, 1).value = monthdate
     tb2.ListColumns(Logx).DataBodyRange(i, 1).value = SCodetemp
     tb2.ListColumns("Mois (Name)").DataBodyRange(i, 1).value = monthstring
@@ -374,7 +367,7 @@ dataArr = rng.value
             LastCode = CStr(SCode)
             GetMonth = Mid(SCode, 5, 2)
             GetMonth = GetMonth + 0
-            frenchMonths = Split("janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre", ",")
+            frenchMonths = Split("janvier,fÃ©vrier,mars,avril,mai,juin,juillet,aoÃ»t,septembre,octobre,novembre,dÃ©cembre", ",")
                   If GetMonth >= 1 And GetMonth <= 12 Then
                           LastMonth = frenchMonths(GetMonth - 1)
                   Else
@@ -382,7 +375,7 @@ dataArr = rng.value
                   End If
            LastYear = CInt(Left(SCode, 4))
            LastLine = ThisWorkbook.Sheets("Master").ListObjects("Master_1").ListColumns(Logx).DataBodyRange(i - 1, 1).Row
-           Set FRow = tbline.ListColumns("Année").DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
+           Set FRow = tbline.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
            YRow = FRow.Row - tbline.DataBodyRange.Row + 1
            tbline.ListColumns(LastMonth).DataBodyRange(YRow, 1).value = LastLine
         End If

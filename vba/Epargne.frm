@@ -14,7 +14,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Public tbline, tbh, tbCCY As ListObject
-Public Année, CYear As Integer
+Public AnnÃ©e, CYear As Integer
 Public VCompte, VCible As Variant
 Public FRow As Range
 Public YRow As Long
@@ -47,9 +47,7 @@ Else
     CYear = Me.ListY.value
     End If
     VCompte = Replace(Me.Compte.value, localDec, altDec)
-    If vbaSep = "." Then
-    VCompte = Replace(VCompte, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VCompte = Replace(VCompte, altDec, vbaSep)
     VCompte = Trim(VCompte)
     If IsNumeric(VCompte) Then
        ValE = CDbl(VCompte)
@@ -59,9 +57,7 @@ Else
     Exit Sub
     End If
     VCible = Replace(Me.Cible.value, localDec, altDec)
-    If vbaSep = "." Then
-    VCible = Replace(VCible, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VCible = Replace(VCible, altDec, vbaSep)
     VCible = Trim(VCible)
     If IsNumeric(VCible) Then
        ValC = CDbl(VCible)
@@ -72,7 +68,7 @@ Else
     End If
     
     On Error Resume Next
-       Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
+       Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
            If Not FRow Is Nothing Then
                   YRow = FRow.Row - 1
            Else
@@ -95,6 +91,7 @@ Else
         Unload Me
 End If
 
+
 End Sub
 
 Private Sub CommandButton2_Click()
@@ -111,7 +108,7 @@ Private Sub ListY_Change()
 CYear = Me.ListY.value
 Me.LabelY.BorderStyle = fmBorderStyleNone
 On Error Resume Next
-       Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
+       Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
            If Not FRow Is Nothing Then
                   YRow = FRow.Row - 1
                   Me.Cible.value = tbline.ListColumns("Cible").DataBodyRange(YRow, 1).value
@@ -140,7 +137,7 @@ localDec = Application.International(xlDecimalSeparator)
     Else
         altDec = "."
     End If
-
+    
 vbaSep = Mid$(Format(1.1, "0.0"), 2, 1)
 
 LibR = ThisWorkbook.Sheets("Library").Range("A69").value
@@ -161,10 +158,10 @@ Me.SIG1.Caption = tbCCY.ListColumns("Current").DataBodyRange(1, 1).value
 Me.SIG2.Caption = tbCCY.ListColumns("Current").DataBodyRange(1, 1).value
 Set tbline = ThisWorkbook.Sheets("WB_Data").ListObjects("Data_Line")
 Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 CYear = ThisWorkbook.Sheets("ControlChart").Range("CM1").value
 On Error Resume Next
-       Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
+       Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=CYear, LookIn:=xlValues, LookAt:=xlWhole)
            If Not FRow Is Nothing Then
                   YRow = FRow.Row - 1
            End If

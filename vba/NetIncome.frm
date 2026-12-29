@@ -69,9 +69,7 @@ If Me.RF1.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RF1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRF1 = CDbl(VVal)
@@ -88,9 +86,7 @@ If Me.RF2.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RF2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRF2 = CDbl(VVal)
@@ -107,9 +103,7 @@ If Me.RF3.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RF3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRF3 = CDbl(VVal)
@@ -126,9 +120,7 @@ If Me.RF4.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RF4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRF4 = CDbl(VVal)
@@ -145,9 +137,7 @@ If Me.RF5.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RF5.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRF5 = CDbl(VVal)
@@ -164,9 +154,7 @@ If Me.RQ1.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RQ1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRQ1 = CDbl(VVal)
@@ -183,9 +171,7 @@ If Me.RQ2.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RQ2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRQ2 = CDbl(VVal)
@@ -202,9 +188,7 @@ If Me.RQ3.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RQ3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRQ3 = CDbl(VVal)
@@ -221,9 +205,7 @@ If Me.RQ4.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.RQ4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValRQ4 = CDbl(VVal)
@@ -240,9 +222,7 @@ If Me.BF1.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BF1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBF1 = CDbl(VVal)
@@ -259,9 +239,7 @@ If Me.BF2.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BF2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBF2 = CDbl(VVal)
@@ -278,9 +256,7 @@ If Me.BF3.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BF3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBF3 = CDbl(VVal)
@@ -297,9 +273,7 @@ If Me.BF4.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BF4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBF4 = CDbl(VVal)
@@ -316,9 +290,7 @@ If Me.BQ1.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BQ1.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBQ1 = CDbl(VVal)
@@ -335,9 +307,7 @@ If Me.BQ2.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BQ2.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBQ2 = CDbl(VVal)
@@ -354,9 +324,7 @@ If Me.BQ3.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BQ3.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBQ3 = CDbl(VVal)
@@ -373,9 +341,7 @@ If Me.BQ4.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.BQ4.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValBQ4 = CDbl(VVal)
@@ -392,9 +358,7 @@ If Me.Semaine.value = "" Then
     B = 1
     Else
     VVal = Replace(Me.Semaine.value, localDec, altDec)
-    If vbaSep = "." Then
-    VVal = Replace(VVal, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VVal = Replace(VVal, altDec, vbaSep)
     VVal = Trim(VVal)
     If IsNumeric(VVal) Then
     ValSemaine = CDbl(VVal)
@@ -433,6 +397,7 @@ ThisWorkbook.Sheets("Sheet1").Range("C41").value = ValBQ4
 ThisWorkbook.Sheets("Sheet1").Range("B2").value = ValSemaine
 
 Unload Me
+
 End Sub
 
 Private Sub CommandButton2_Click()

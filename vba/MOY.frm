@@ -19,7 +19,7 @@ Public foundLabel, foundLabel1, foundLabe2 As Control
 Public MREFRow, StartE, EndE, SRow, EMend, MRow, YRow, SAVCRow As Long
 Public Sarray, rng, cell As Range
 Public Starti, Endi, Endir, B, C, P, F, MSend, NBM, AM, PORTE_M, retryCount, maxRetries, SameYear, SpecialM1, SpecialM2 As Integer
-Public Montant, Logx, Année, Mois, MontantE, monthnumber, SE, monthStart, monthEnd, SCode, SCodeTEST, Tamp, Cat1, MonthTEST, BDG, CRY, CodeM, monthGet, MyValMS, MyValAv, MyTTB, MyTTDiff, MyTTREF, MyTTP, localDec, altDec, MyValP1, MyValP2, vbaSep As String
+Public Montant, Logx, AnnÃ©e, Mois, MontantE, monthnumber, SE, monthStart, monthEnd, SCode, SCodeTEST, Tamp, Cat1, MonthTEST, BDG, CRY, CodeM, monthGet, MyValMS, MyValAv, MyTTB, MyTTDiff, MyTTREF, MyTTP, localDec, altDec, MyValP1, MyValP2, vbaSep As String
 Public monthdate1, monthdate2, monthdateTEST As Date
 Public ValAv, ValPlus, ValP1, ValP2, Valup, ValName, ValRName, LabelName, m As Variant
 Public MREF, TT, MPond, MS, Mend, AverageC, Diff, NewVal, MBAV, TTB, TTDiff, TTREF, TTP, ValMS, ValMSCount As Double
@@ -208,9 +208,7 @@ MO2 = Me.MO_2.value
 
 ValAv = Me.Average.value
 ValAv = Replace(ValAv, localDec, altDec)
-If vbaSep = "." Then
-ValAv = Replace(ValAv, altDec, Application.International(xlDecimalSeparator))
-End If
+ValAv = Replace(ValAv, altDec, vbaSep)
 
 
     If IsNumeric(ValAv) Then
@@ -327,10 +325,10 @@ B = 1
                                      If Not FRow Is Nothing Then
                                      YRow = FRow.Row - 1
                                      tbEx.Resize tbEx.Range.Resize(tbEx.ListRows.Count + 1, tbEx.ListColumns.Count)
-                                     tbEx.ListColumns(Année).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value
-                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value)
+                                     tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value
+                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value)
                                      tbEx.ListColumns(Mois).DataBodyRange(EndE + 1, 1).value = monthdateTEST
-                                     SCodeTEST = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value & monthnumber & SE
+                                     SCodeTEST = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value & monthnumber & SE
                                      tbEx.ListColumns(Logx).DataBodyRange(EndE + 1, 1).value = SCodeTEST
                                      tbEx.ListColumns(Montant).DataBodyRange(EndE + 1, 1).value = 0
                                      EndE = EndE + 1
@@ -407,10 +405,10 @@ B = 1
                                      If Not FRow Is Nothing Then
                                      YRow = FRow.Row - 1
                                      tbEx.Resize tbEx.Range.Resize(tbEx.ListRows.Count + 1, tbEx.ListColumns.Count)
-                                     tbEx.ListColumns(Année).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value
-                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value)
+                                     tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value
+                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value)
                                      tbEx.ListColumns(Mois).DataBodyRange(EndE + 1, 1).value = monthdateTEST
-                                     SCodeTEST = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value & monthnumber & SE
+                                     SCodeTEST = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value & monthnumber & SE
                                      tbEx.ListColumns(Logx).DataBodyRange(EndE + 1, 1).value = SCodeTEST
                                      tbEx.ListColumns(Montant).DataBodyRange(EndE + 1, 1).value = 0
                                      EndE = EndE + 1
@@ -488,10 +486,10 @@ B = 1
                                      If Not FRow Is Nothing Then
                                      YRow = FRow.Row - 1
                                      tbEx.Resize tbEx.Range.Resize(tbEx.ListRows.Count + 1, tbEx.ListColumns.Count)
-                                     tbEx.ListColumns(Année).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value
-                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value)
+                                     tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value
+                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value)
                                      tbEx.ListColumns(Mois).DataBodyRange(EndE + 1, 1).value = monthdateTEST
-                                     SCodeTEST = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value & monthnumber & SE
+                                     SCodeTEST = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value & monthnumber & SE
                                      tbEx.ListColumns(Logx).DataBodyRange(EndE + 1, 1).value = SCodeTEST
                                      tbEx.ListColumns(Montant).DataBodyRange(EndE + 1, 1).value = 0
                                      EndE = EndE + 1
@@ -578,10 +576,10 @@ B = 1
                                      If Not FRow Is Nothing Then
                                      YRow = FRow.Row - 1
                                      tbEx.Resize tbEx.Range.Resize(tbEx.ListRows.Count + 1, tbEx.ListColumns.Count)
-                                     tbEx.ListColumns(Année).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value
-                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value)
+                                     tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value
+                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value)
                                      tbEx.ListColumns(Mois).DataBodyRange(EndE + 1, 1).value = monthdateTEST
-                                     SCodeTEST = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value & monthnumber & SE
+                                     SCodeTEST = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value & monthnumber & SE
                                      tbEx.ListColumns(Logx).DataBodyRange(EndE + 1, 1).value = SCodeTEST
                                      tbEx.ListColumns(Montant).DataBodyRange(EndE + 1, 1).value = 0
                                      EndE = EndE + 1
@@ -680,10 +678,10 @@ B = 1
                                      If Not FRow Is Nothing Then
                                      YRow = FRow.Row - 1
                                      tbEx.Resize tbEx.Range.Resize(tbEx.ListRows.Count + 1, tbEx.ListColumns.Count)
-                                     tbEx.ListColumns(Année).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value
-                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value)
+                                     tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE + 1, 1).value = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value
+                                     monthdateTEST = DateValue(monthnumberD & " " & tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value)
                                      tbEx.ListColumns(Mois).DataBodyRange(EndE + 1, 1).value = monthdateTEST
-                                     SCodeTEST = tbEM.ListColumns(Année).DataBodyRange(YRow, 1).value & monthnumber & SE
+                                     SCodeTEST = tbEM.ListColumns(AnnÃ©e).DataBodyRange(YRow, 1).value & monthnumber & SE
                                      tbEx.ListColumns(Logx).DataBodyRange(EndE + 1, 1).value = SCodeTEST
                                      tbEx.ListColumns(Montant).DataBodyRange(EndE + 1, 1).value = 0
                                      EndE = EndE + 1
@@ -857,9 +855,7 @@ MO2 = Me.MO_2.value
                                        
     ValP1 = Me.Average.value
     ValP1 = Replace(ValP1, localDec, altDec)
-    If vbaSep = "." Then
-    ValP1 = Replace(ValP1, altDec, Application.International(xlDecimalSeparator))
-    End If
+    ValP1 = Replace(ValP1, altDec, vbaSep)
     
     If IsNumeric(ValP1) Then
         ValP1 = ValP1 + 0
@@ -876,9 +872,7 @@ MO2 = Me.MO_2.value
     
     ValP2 = Me.Pond.value
     ValP2 = Replace(ValP2, localDec, altDec)
-    If vbaSep = "." Then
-    ValP2 = Replace(ValP2, altDec, Application.International(xlDecimalSeparator))
-    End If
+    ValP2 = Replace(ValP2, altDec, vbaSep)
 
     If IsNumeric(ValP2) Then
        ValP2 = ValP2 + 0
@@ -2064,7 +2058,7 @@ Me.Label63.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A123").value
 Me.ResetAll.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A124").value
-Me.Fermer.Caption = LibR
+Me.FERMER.Caption = LibR
 
 Set tbLmmmm = ThisWorkbook.Sheets("Library").ListObjects("tbLibrarymm")
 Set tbMonth = ThisWorkbook.Sheets("WB_Data").ListObjects("Month")
@@ -2075,7 +2069,7 @@ Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 Set TbB = ThisWorkbook.Sheets("WB_Data").ListObjects("Budget")
 Logx = tbh.ListColumns("Header6").DataBodyRange(1, 1).value
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 Mois = tbh.ListColumns("Header2").DataBodyRange(1, 1).value
 Montant = tbh.ListColumns("Header7").DataBodyRange(1, 1).value
 MontantE = tbh.ListColumns("Header9").DataBodyRange(1, 1).value
@@ -2154,21 +2148,21 @@ Me.CashFlow.Caption = Format(tbTP.ListColumns("StartE").DataBodyRange(2, 1).valu
 
 MS = Month(tbEx.ListColumns("Mois").DataBodyRange(StartE, 1).value)
 monthStart = tbEM.ListColumns("Mois").DataBodyRange(StartE, 1).value
-monthStart = monthStart & " " & tbEx.ListColumns("Année").DataBodyRange(StartE, 1).value
+monthStart = monthStart & " " & tbEx.ListColumns("AnnÃ©e").DataBodyRange(StartE, 1).value
 Mend = Month(tbEx.ListColumns("Mois").DataBodyRange(EndE, 1).value)
 monthEnd = tbEM.ListColumns("Mois").DataBodyRange(MSend, 1).value
-monthEnd = monthEnd & " " & tbEx.ListColumns("Année").DataBodyRange(EndE, 1).value
+monthEnd = monthEnd & " " & tbEx.ListColumns("AnnÃ©e").DataBodyRange(EndE, 1).value
 MOY.M_1.Caption = monthStart
 MOY.M_2.Caption = monthEnd
-MOY.YE1.Caption = tbEx.ListColumns(Année).DataBodyRange(EndE, 1).value
-MOY.YE11.Caption = tbEx.ListColumns(Année).DataBodyRange(EndE, 1).value
-If tbEx.ListColumns(Année).DataBodyRange(StartE, 1).value = tbEx.ListColumns(Année).DataBodyRange(EndE, 1).value Then
-SameYear = tbEx.ListColumns(Année).DataBodyRange(StartE, 1).value
+MOY.YE1.Caption = tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE, 1).value
+MOY.YE11.Caption = tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE, 1).value
+If tbEx.ListColumns(AnnÃ©e).DataBodyRange(StartE, 1).value = tbEx.ListColumns(AnnÃ©e).DataBodyRange(EndE, 1).value Then
+SameYear = tbEx.ListColumns(AnnÃ©e).DataBodyRange(StartE, 1).value
 MOY.YE22.Caption = SameYear - 1
 MOY.YE2.Caption = SameYear - 1
 Else
-MOY.YE22.Caption = tbEx.ListColumns(Année).DataBodyRange(StartE, 1).value
-MOY.YE2.Caption = tbEx.ListColumns(Année).DataBodyRange(StartE, 1).value
+MOY.YE22.Caption = tbEx.ListColumns(AnnÃ©e).DataBodyRange(StartE, 1).value
+MOY.YE2.Caption = tbEx.ListColumns(AnnÃ©e).DataBodyRange(StartE, 1).value
 End If
 
 End Sub

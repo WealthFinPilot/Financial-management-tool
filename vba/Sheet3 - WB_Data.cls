@@ -19,7 +19,7 @@ Btn.Caption = "i1_Income22"
 Next Btn
 Set rng = ThisWorkbook.Sheets("WB_Data").Range("A2")
 Set Btn = ThisWorkbook.Sheets("WB_Data").Buttons.Add(rng.Left, rng.Top, rng.Width, rng.Height)
-   Button_Name = "Année"
+   Button_Name = "AnnÃ©e"
      With Btn
      .OnAction = "btnA"
      .Caption = Button_Name

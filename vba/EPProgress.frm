@@ -42,7 +42,7 @@ Dim LibR As String
 If A = 0 Then
    Year = Me.ListAN.value
 End If
-Set FRow = DTEP.ListColumns("Année").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+Set FRow = DTEP.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                     On Error Resume Next
                         If Not FRow Is Nothing Then
                            YRow = FRow.Row - 1
@@ -68,7 +68,7 @@ localDec = Application.International(xlDecimalSeparator)
     Else
         altDec = "."
     End If
-    
+
 vbaSep = Mid$(Format(1.1, "0.0"), 2, 1)
 
 LibR = ThisWorkbook.Sheets("Library").Range("A76").value
@@ -78,7 +78,7 @@ Me.Label2.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A78").value
 Me.Valider.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A79").value
-Me.Commandquitt.Caption = LibR
+Me.CommandQuitt.Caption = LibR
 A = 1
 Set DTEP = ThisWorkbook.Sheets("ControlChart").ListObjects("DTEP")
 Year = VBA.DateTime.Year(Date)
@@ -97,9 +97,7 @@ If Me.Capital.value = "" Then
     Exit Sub
     Else
     VCapital = Replace(Me.Capital.value, localDec, altDec)
-    If vbaSep = "." Then
-    VCapital = Replace(VCapital, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VCapital = Replace(VCapital, altDec, vbaSep)
     VCapital = Trim(VCapital)
     If IsNumeric(VCapital) Then
        CAP = CDbl(VCapital)

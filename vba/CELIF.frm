@@ -20,7 +20,7 @@ Public PLF As Double
 Public VPlafond As Variant
 Private Sub CELI_Click()
 Dim url As String
-    url = "" ' Official Registred_account contribution information URL
+    url = "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/cotisations.html#drtsdctstncl"
 
     ThisWorkbook.FollowHyperlink Address:=url, NewWindow:=True
 End Sub
@@ -30,9 +30,7 @@ Me.ErrorY.ForeColor = &H808080
 B = 0
 If Me.Plafond.value <> "" Then
     VPlafond = Replace(Me.Plafond.value, localDec, altDec)
-    If vbaSep = "." Then
-    VPlafond = Replace(VPlafond, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VPlafond = Replace(VPlafond, altDec, vbaSep)
     VPlafond = Trim(VPlafond)
     If IsNumeric(VPlafond) Then
        PLF = CDbl(VPlafond)
@@ -48,23 +46,23 @@ Else
 Me.Plafond.BorderStyle = fmBorderStyleSingle
 Me.Plafond.BorderColor = vbRed
 End If
-If Me.Ann�e.value <> "" Then
-      If IsNumeric(Me.Ann�e.value) Then
-            If Abs(Me.Ann�e.value) >= 1000 And Abs(Me.Ann�e.value) <= 9999 Then
-            tbCELY.ListColumns("First Year").DataBodyRange(1, 1).value = Me.Ann�e.value
+If Me.Année.value <> "" Then
+      If IsNumeric(Me.Année.value) Then
+            If Abs(Me.Année.value) >= 1000 And Abs(Me.Année.value) <= 9999 Then
+            tbCELY.ListColumns("First Year").DataBodyRange(1, 1).value = Me.Année.value
             B = 1
             Else
             Me.ErrorY.ForeColor = vbRed
-            Me.Ann�e.value = ""
+            Me.Année.value = ""
             Exit Sub
             End If
       Else
             Me.ErrorY.ForeColor = vbRed
-            Me.Ann�e.value = ""
+            Me.Année.value = ""
             Exit Sub
       End If
 Else
-Me.Ann�e.value = ""
+Me.Année.value = ""
 Me.ErrorY.ForeColor = vbRed
 Exit Sub
 End If
@@ -121,8 +119,8 @@ LibR = ThisWorkbook.Sheets("Library").Range("A33").value
 Me.CELI.Caption = LibR
 Set tbCCY = ThisWorkbook.Sheets("WB_Data").ListObjects("tbCCY")
 Me.SIG.Caption = tbCCY.ListColumns("Current").DataBodyRange(1, 1).value
-Set tbCELY = ThisWorkbook.Sheets("Sheet1").ListObjects("Registred_account")
-Me.Ann�e.value = tbCELY.ListColumns("First Year").DataBodyRange(1, 1).value
+Set tbCELY = ThisWorkbook.Sheets("Sheet1").ListObjects("CELI")
+Me.Année.value = tbCELY.ListColumns("First Year").DataBodyRange(1, 1).value
 
 
 End Sub

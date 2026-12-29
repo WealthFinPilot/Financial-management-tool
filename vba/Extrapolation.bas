@@ -6,7 +6,7 @@ Public LastDate, NewDate, EMD1, EMD2 As Date
 Public newDataBodyRange As Range
 Public i, B, C, X, MonthSupp As Integer
 Public Line As Variant
-Public Année, Logx, S_Month, STCode, PlusM, TestCode, Cat, MontantE, Montant, formulaString, EM, Tamp, BDG, CRY, chineseText, LangVal, langCode, SearchfrMonth, ENMonth, FRMonth As String
+Public AnnÃ©e, Logx, S_Month, STCode, PlusM, TestCode, Cat, MontantE, Montant, formulaString, EM, Tamp, BDG, CRY, chineseText, LangVal, langCode, SearchfrMonth, ENMonth, FRMonth As String
 Public StartRow, CurentRow, YRow As Long
 Sub tampon()
 Dim LibR1, LibR2 As String
@@ -24,7 +24,7 @@ Set tbh = ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead")
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 Set tbCCY = ThisWorkbook.Sheets("WB_Data").ListObjects("tbCCY")
 Logx = tbh.ListColumns("Header6").DataBodyRange(1, 1).value
-Année = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
+AnnÃ©e = tbh.ListColumns("Header1").DataBodyRange(1, 1).value
 CRY = tbCCY.ListColumns("Current").DataBodyRange(1, 1).value
 Mois = tbh.ListColumns("Header2").DataBodyRange(1, 1).value
 Montant = tbh.ListColumns("Header7").DataBodyRange(1, 1).value
@@ -84,7 +84,7 @@ Set FRow = tbMonth.ListColumns(Mois).DataBodyRange.Find(What:=Monthvalue, LookIn
                If Not FRow Is Nothing Then
                   YRow = FRow.Row - 1
                   ENMonth = tbLmm.ListColumns("English").DataBodyRange(YRow, 1).value
-                  FRMonth = tbLmm.ListColumns("Français").DataBodyRange(YRow, 1).value
+                  FRMonth = tbLmm.ListColumns("FranÃ§ais").DataBodyRange(YRow, 1).value
                   monthdate = VBA.DateValue(YRow & " " & Year)
                Else
                  monthdate = DateValue("1 " & Monthvalue & " " & Year)
@@ -97,7 +97,7 @@ monthnumber = Format(Month(monthdate), "00")
 MonthSupp = monthnumber + 1
 LastYear = Year - 1
 'Check if there is enough month------------------------------------------------------------------------
- Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
+ Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
                On Error Resume Next
                If Not FRow Is Nothing Then
                              YRow = FRow.Row - tbline.DataBodyRange.Row + 1
@@ -109,7 +109,7 @@ LastYear = Year - 1
                              Next i
 
                 End If
-Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
                On Error Resume Next
                If Not FRow Is Nothing Then
                              YRow = FRow.Row - tbline.DataBodyRange.Row + 1
@@ -140,7 +140,7 @@ End If
 
 'Built Last year Array------------------------------------------------------
            
-           Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
+           Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
                On Error Resume Next
                If Not FRow Is Nothing Then
                              YRow = FRow.Row - tbline.DataBodyRange.Row + 1
@@ -195,11 +195,11 @@ STCode = LastYear & S_Month & "01"
 
 'Copy one year of input data tb2 to Extrap---------------------------------------------------------
 tbEx.DataBodyRange.ClearContents
-tbEx.ListColumns(Année).DataBodyRange(0 + 1, 1).value = "Exemple"
+tbEx.ListColumns(AnnÃ©e).DataBodyRange(0 + 1, 1).value = "Exemple"
 Set newDataBodyRange = tbEx.ListRows(1).Range
 tbEx.Resize tbEx.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
-tb2.ListColumns(Année).DataBodyRange(StartRow, 1).Resize(CurentRow, 7).Copy
-tbEx.ListColumns(Année).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
+tb2.ListColumns(AnnÃ©e).DataBodyRange(StartRow, 1).Resize(CurentRow, 7).Copy
+tbEx.ListColumns(AnnÃ©e).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
 Application.CutCopyMode = False
 
 
@@ -237,8 +237,7 @@ Set newDataBodyRange = tbEM.ListRows(1).Range
 tbEM.Resize tbEM.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
 EMD1 = tbEx.ListColumns(Mois).DataBodyRange(1, 1).value
 EMD1 = Format(EMD1, "yyyy-mm-dd")
-EM = MonthName(Month(EMD1))
-EM = Format(EM, "mmmm")
+EM = Application.WorksheetFunction.Text(EMD1, "[$-409]mmmm")
 ERow = tbEM.ListRows.Count
 tbEM.ListColumns(Mois).DataBodyRange(ERow, 1).value = EM
 
@@ -252,8 +251,7 @@ EMD2 = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
 EMD2 = Format(EMD2, "yyyy-mmmm-dd")
 
        If EMD2 <> EMD1 Then
-          EM = MonthName(Month(EMD2))
-          EM = Format(EM, "mmmm")
+          EM = Application.WorksheetFunction.Text(EMD2, "[$-409]mmmm")
           ERow = tbEM.ListRows.Count + 1
           tbEM.ListColumns(Mois).DataBodyRange(ERow, 1).value = EM
           EMD1 = EMD2
@@ -268,16 +266,16 @@ Line = Line + 0
        If B = 1 Then
           SCode = EndYear & Mid$(SCode, 5)
           tbEx.ListColumns(Logx).DataBodyRange(i, 1).value = SCode
-          tbEx.ListColumns(Année).DataBodyRange(i, 1).value = EndYear
-          tbEM.ListColumns(Année).DataBodyRange(ERow, 1).value = EndYear
+          tbEx.ListColumns(AnnÃ©e).DataBodyRange(i, 1).value = EndYear
+          tbEM.ListColumns(AnnÃ©e).DataBodyRange(ERow, 1).value = EndYear
           LastDate = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
           NewDate = DateSerial(EndYear, Month(LastDate), Day(LastDate))
           tbEx.ListColumns(Mois).DataBodyRange(i, 1).value = NewDate
        Else
           SCode = Year & Mid$(SCode, 5)
           tbEx.ListColumns(Logx).DataBodyRange(i, 1).value = SCode
-          tbEx.ListColumns(Année).DataBodyRange(i, 1).value = Year
-          tbEM.ListColumns(Année).DataBodyRange(ERow, 1).value = Year
+          tbEx.ListColumns(AnnÃ©e).DataBodyRange(i, 1).value = Year
+          tbEM.ListColumns(AnnÃ©e).DataBodyRange(ERow, 1).value = Year
           LastDate = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
           NewDate = DateSerial(Year, Month(LastDate), Day(LastDate))
           tbEx.ListColumns(Mois).DataBodyRange(i, 1).value = NewDate
@@ -339,13 +337,13 @@ LangVal = tbCCY.ListColumns("ChoiceL").DataBodyRange(1, 1).value
 
 chineseText = ChrW(&H4E2D) & ChrW(&H6587)
 Select Case LangVal
-        Case "Français", "fr"
-            langCode = "[$-40C]mmmm" ' French (janv., févr., mars...)
+        Case "FranÃ§ais", "fr"
+            langCode = "[$-40C]mmmm" ' French (janv., fÃ©vr., mars...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
         Case "English", "en"
             langCode = "[$-409]mmmm" ' English (Jan, Feb, Mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
-        Case "Español", "es"
+        Case "EspaÃ±ol", "es"
             langCode = "[$-C0A]mmmm" ' Spanish (ene., feb., mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
         Case chineseText, "zh"
@@ -365,7 +363,7 @@ SearchNBMonth = tbEM.ListRows.Count - 1
 For i = 1 To SearchNBMonth
     SearchfrMonth = tbEM.ListColumns("Mois").DataBodyRange(i, 1).value
            On Error Resume Next
-           Set FRow = tbLmm.ListColumns("English").DataBodyRange.Find(What:=SearchfrMonth, LookIn:=xlValues, LookAt:=xlWhole)
+           Set FRow = tbLmm.ListColumns("English").DataBodyRange.Find(What:=SarrayB(i), LookIn:=xlValues, LookAt:=xlWhole)
 
                If Not FRow Is Nothing Then
                       MRow = FRow.Row - 1
@@ -386,7 +384,7 @@ EndMonth = monthnumber + 0
 
 'Built Last year Array------------------------------------------------------
            On Error Resume Next
-           Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
+           Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=LastYear, LookIn:=xlValues, LookAt:=xlWhole)
                'If there is a last year-------------------------------------------------------------------------
                If Not FRow Is Nothing Then
                              C = 0
@@ -402,7 +400,7 @@ EndMonth = monthnumber + 0
                 Else
                 On Error Resume Next
                 'If there is no Last year---------------------------------------------------------------------------------
-                Set FRow = tbline.ListColumns(Année).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+                Set FRow = tbline.ListColumns(AnnÃ©e).DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
                         If Not FRow Is Nothing Then
                              C = 1
                              YRow = FRow.Row - tbline.DataBodyRange.Row + 1
@@ -468,11 +466,11 @@ End If
          
 'Copy one year of input data tb2 to Extrap---------------------------------------------------------
 tbEx.DataBodyRange.ClearContents
-tbEx.ListColumns(Année).DataBodyRange(0 + 1, 1).value = "Exemple"
+tbEx.ListColumns(AnnÃ©e).DataBodyRange(0 + 1, 1).value = "Exemple"
 Set newDataBodyRange = tbEx.ListRows(1).Range
 tbEx.Resize tbEx.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
-tb2.ListColumns(Année).DataBodyRange(StartRow, 1).Resize(CurentRow, 7).Copy
-tbEx.ListColumns(Année).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
+tb2.ListColumns(AnnÃ©e).DataBodyRange(StartRow, 1).Resize(CurentRow, 7).Copy
+tbEx.ListColumns(AnnÃ©e).DataBodyRange(1, 1).PasteSpecial Paste:=xlPasteValues
 Application.CutCopyMode = False
 
 'Copy Montant to Extrap Montant-----------------------------------------------------------------------------
@@ -509,8 +507,7 @@ Set newDataBodyRange = tbEM.ListRows(1).Range
 tbEM.Resize tbEM.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
 EMD1 = tbEx.ListColumns(Mois).DataBodyRange(1, 1).value
 EMD1 = Format(EMD1, "yyyy-mm-dd")
-EM = MonthName(Month(EMD1))
-EM = Format(EM, "mmmm")
+EM = Application.WorksheetFunction.Text(EMD1, "[$-409]mmmm")
 ERow = tbEM.ListRows.Count
 tbEM.ListColumns(Mois).DataBodyRange(ERow, 1).value = EM
 
@@ -528,8 +525,7 @@ EMD2 = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
 EMD2 = Format(EMD2, "yyyy-mmmm-dd")
 
        If EMD2 <> EMD1 Then
-          EM = MonthName(Month(EMD2))
-          EM = Format(EM, "mmmm")
+          EM = Application.WorksheetFunction.Text(EMD2, "[$-409]mmmm")
           ERow = ERow + 1
           tbEM.ListColumns(Mois).DataBodyRange(ERow, 1).value = EM
           EMD1 = EMD2
@@ -544,16 +540,16 @@ Line = Line + 0
        If B = 1 Then
           SCode = (EndYear + 1) & Mid$(SCode, 5)
           tbEx.ListColumns(Logx).DataBodyRange(i, 1).value = SCode
-          tbEx.ListColumns(Année).DataBodyRange(i, 1).value = EndYear + 1
-          tbEM.ListColumns(Année).DataBodyRange(ERow, 1).value = EndYear + 1
+          tbEx.ListColumns(AnnÃ©e).DataBodyRange(i, 1).value = EndYear + 1
+          tbEM.ListColumns(AnnÃ©e).DataBodyRange(ERow, 1).value = EndYear + 1
           LastDate = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
           NewDate = DateSerial(EndYear + 1, Month(LastDate), Day(LastDate))
           tbEx.ListColumns(Mois).DataBodyRange(i, 1).value = NewDate
        Else
              SCode = (Year + 1) & Mid$(SCode, 5)
              tbEx.ListColumns(Logx).DataBodyRange(i, 1).value = SCode
-             tbEx.ListColumns(Année).DataBodyRange(i, 1).value = EndYear
-             tbEM.ListColumns(Année).DataBodyRange(ERow, 1).value = EndYear
+             tbEx.ListColumns(AnnÃ©e).DataBodyRange(i, 1).value = EndYear
+             tbEM.ListColumns(AnnÃ©e).DataBodyRange(ERow, 1).value = EndYear
              LastDate = tbEx.ListColumns(Mois).DataBodyRange(i, 1).value
              NewDate = DateSerial(EndYear, Month(LastDate), Day(LastDate))
              tbEx.ListColumns(Mois).DataBodyRange(i, 1).value = NewDate
@@ -613,13 +609,13 @@ LangVal = tbCCY.ListColumns("ChoiceL").DataBodyRange(1, 1).value
 
 chineseText = ChrW(&H4E2D) & ChrW(&H6587)
 Select Case LangVal
-        Case "Français", "fr"
-            langCode = "[$-40C]mmmm" ' French (janv., févr., mars...)
+        Case "FranÃ§ais", "fr"
+            langCode = "[$-40C]mmmm" ' French (janv., fÃ©vr., mars...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
         Case "English", "en"
             langCode = "[$-409]mmmm" ' English (Jan, Feb, Mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
-        Case "Español", "es"
+        Case "EspaÃ±ol", "es"
             langCode = "[$-C0A]mmmm" ' Spanish (ene., feb., mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
         Case chineseText, "zh"
@@ -639,7 +635,7 @@ SearchNBMonth = tbEM.ListRows.Count - 1
 For i = 1 To SearchNBMonth
     SearchfrMonth = tbEM.ListColumns("Mois").DataBodyRange(i, 1).value
            On Error Resume Next
-           Set FRow = tbLmm.ListColumns("English").DataBodyRange.Find(What:=SearchfrMonth, LookIn:=xlValues, LookAt:=xlWhole)
+           Set FRow = tbLmm.ListColumns("English").DataBodyRange.Find(What:=SarrayB(i), LookIn:=xlValues, LookAt:=xlWhole)
 
                If Not FRow Is Nothing Then
                       MRow = FRow.Row - 1
@@ -658,5 +654,4 @@ MOY.Show
 ThisWorkbook.Sheets(Tamp).Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Application.ScreenUpdating = True
 End Sub
-
 

@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} ChangeCAT 
-   Caption         =   "Modifier vos catégories"
-   ClientHeight    =   6140
+   Caption         =   "Modifier vos catÃ©gories"
+   ClientHeight    =   6144
    ClientLeft      =   112
    ClientTop       =   448
    ClientWidth     =   7528
@@ -43,7 +43,7 @@ Me.NFFC.ForeColor = &HFFFFFF
 
           If Me.AD1CAT3.value = "" Then
           ER = 1
-          ElseIf Me.AD1CAT3.value = "Dépense" Or Me.AD1CAT3.value = "Income" Then
+          ElseIf Me.AD1CAT3.value = "DÃ©pense" Or Me.AD1CAT3.value = "Income" Then
           Me.AD1CAT3.ForeColor = vbRed
           LibR = ThisWorkbook.Sheets("Library").Range("A62").value
           MsgBox (LibR), vbOK
@@ -86,7 +86,7 @@ End If
 
 CatA2 = Me.Cat2A.value
 Set tbcat11 = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbcat2 = ThisWorkbook.Sheets("WB_Data").ListObjects(CatA2)
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 i = 0
@@ -107,7 +107,7 @@ dataArr2 = rng12.value
     i = 0
     
     If A = 1 Then
-    Cat10 = "Dépense"
+    Cat10 = "DÃ©pense"
     Else
             For i = LBound(dataArr1, 1) To UBound(dataArr1, 1)
                     If CatA2 = dataArr1(i, 1) Then
@@ -161,7 +161,7 @@ Me.NFFCI.ForeColor = &HFFFFFF
           
           If Me.AD1CAT3I.value = "" Then
           ER = 1
-          ElseIf Me.AD1CAT3I.value = "Dépense" Or Me.AD1CAT3I.value = "Income" Then
+          ElseIf Me.AD1CAT3I.value = "DÃ©pense" Or Me.AD1CAT3I.value = "Income" Then
           Me.AD1CAT3I.ForeColor = vbRed
           LibR = ThisWorkbook.Sheets("Library").Range("A62").value
           MsgBox (LibR), vbOK
@@ -197,7 +197,7 @@ End If
    End If
 CatA2I = Me.Cat2AI.value
 Set tbcat11 = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbcat2 = ThisWorkbook.Sheets("WB_Data").ListObjects(CatA2I)
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 i = 0
@@ -218,7 +218,7 @@ dataArr2 = rng12.value
     i = 0
     
     If A = 1 Then
-    Cat10 = "Dépense"
+    Cat10 = "DÃ©pense"
     Else
             For i = LBound(dataArr1, 1) To UBound(dataArr1, 1)
                     If CatA2I = dataArr1(i, 1) Then
@@ -277,7 +277,7 @@ ER = 0
 
           If Me.AD2CAT3.value = "" Then
           ER = 1
-          ElseIf Me.AD2CAT3.value = "Dépense" Or Me.AD2CAT3.value = "Income" Then
+          ElseIf Me.AD2CAT3.value = "DÃ©pense" Or Me.AD2CAT3.value = "Income" Then
           Me.AD2CAT3.ForeColor = vbRed
           LibR = ThisWorkbook.Sheets("Library").Range("A62").value
           MsgBox (LibR), vbOK
@@ -322,7 +322,7 @@ End If
           
 CatB2 = Me.Cat2B.value
 Set tbcat11 = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbcat2 = ThisWorkbook.Sheets("WB_Data").ListObjects(CatB2)
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 i = 0
@@ -343,7 +343,7 @@ dataArr2 = rng12.value
     i = 0
     
     If A = 1 Then
-    Cat10 = "Dépense"
+    Cat10 = "DÃ©pense"
     Else
             For i = LBound(dataArr1, 1) To UBound(dataArr1, 1)
                     If CatB2 = dataArr1(i, 1) Then
@@ -394,7 +394,7 @@ ER = 0
 
           If Me.AD2CAT3I.value = "" Then
           ER = 1
-          ElseIf Me.AD2CAT3I.value = "Dépense" Or Me.AD2CAT3I.value = "Income" Then
+          ElseIf Me.AD2CAT3I.value = "DÃ©pense" Or Me.AD2CAT3I.value = "Income" Then
           Me.AD2CAT3I.ForeColor = vbRed
           LibR = ThisWorkbook.Sheets("Library").Range("A62").value
           MsgBox (LibR), vbOK
@@ -427,7 +427,7 @@ End If
    End If
 CatB2I = Me.Cat2BI.value
 Set tbcat11 = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbcat2 = ThisWorkbook.Sheets("WB_Data").ListObjects(CatB2I)
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 i = 0
@@ -448,7 +448,7 @@ dataArr2 = rng12.value
     i = 0
     
     If A = 1 Then
-    Cat10 = "Dépense"
+    Cat10 = "DÃ©pense"
     Else
             For i = LBound(dataArr1, 1) To UBound(dataArr1, 1)
                     If CatB2I = dataArr1(i, 1) Then
@@ -620,7 +620,7 @@ Dim pt As PivotTable
     Application.EnableEvents = False
     Application.Calculation = xlCalculationManual
     
-    Set tbDP = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+    Set tbDP = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
     Category_1 = tbDP.ListColumns("C21").DataBodyRange(1, 1).value
     Category_2 = tbDP.ListColumns("C21").DataBodyRange(2, 1).value
     Category_3 = tbDP.ListColumns("C21").DataBodyRange(3, 1).value
@@ -765,14 +765,14 @@ End If
 
 NewCAT = Me.AD1CAT3.value
 If Me.AD1CAT3.value <> "" Then
-   If Me.AD1CAT3.value = "Dépense" Or Me.AD1CAT3.value = "Income" Then
+   If Me.AD1CAT3.value = "DÃ©pense" Or Me.AD1CAT3.value = "Income" Then
    Me.AD1CAT3.ForeColor = vbRed
    LibR = ThisWorkbook.Sheets("Library").Range("A62").value
    MsgBox (LibR), vbOK
    Exit Sub
    End If
-   
-   
+
+
                                                 Set Sarray = REF.ListColumns("C224").DataBodyRange
                                                 On Error Resume Next
                                                 Set FRow = Sarray.Find(What:=Me.AD1CAT3.value, LookIn:=xlValues, LookAt:=xlWhole, SearchDirection:=xlPrevious, SearchOrder:=xlByRows)
@@ -782,6 +782,9 @@ If Me.AD1CAT3.value <> "" Then
                                                 Me.AD1CAT3.value = ""
                                                 Exit Sub
                                                 End If
+
+
+
 
    If Me.Cat3A.value = "" Or Me.Cat3A.value = Null Then
       LibR = ThisWorkbook.Sheets("Library").Range("A64").value
@@ -858,13 +861,13 @@ End If
 NewCAT = Me.AD2CAT3.value
 If Me.AD2CAT3.value <> "" Then
 
-   If Me.AD2CAT3.value = "Dépense" Or Me.AD2CAT3.value = "Income" Then
+   If Me.AD2CAT3.value = "DÃ©pense" Or Me.AD2CAT3.value = "Income" Then
    Me.AD2CAT3.ForeColor = vbRed
    LibR = ThisWorkbook.Sheets("Library").Range("A62").value
    MsgBox (LibR), vbOK
    Exit Sub
    End If
-   
+
                                                 Set Sarray = REF.ListColumns("C224").DataBodyRange
                                                 On Error Resume Next
                                                 Set FRow = Sarray.Find(What:=Me.AD2CAT3.value, LookIn:=xlValues, LookAt:=xlWhole, SearchDirection:=xlPrevious, SearchOrder:=xlByRows)
@@ -874,7 +877,9 @@ If Me.AD2CAT3.value <> "" Then
                                                 Me.AD2CAT3.value = ""
                                                 Exit Sub
                                                 End If
-   
+
+
+
 
    If Me.Cat3B.value = "" Or Me.Cat3B.value = Null Then
       Me.LabelCAT.Caption = ""
@@ -949,14 +954,13 @@ End If
 NewCAT = Me.AD1CAT3I.value
 If Me.AD1CAT3I.value <> "" Then
 
-   If Me.AD1CAT3I.value = "Dépense" Or Me.AD1CAT3I.value = "Income" Then
+   If Me.AD1CAT3I.value = "DÃ©pense" Or Me.AD1CAT3I.value = "Income" Then
    Me.AD1CAT3I.ForeColor = vbRed
    LibR = ThisWorkbook.Sheets("Library").Range("A62").value
    MsgBox (LibR), vbOK
    Exit Sub
    End If
 
-   
                                                 Set Sarray = REF.ListColumns("C224").DataBodyRange
                                                 On Error Resume Next
                                                 Set FRow = Sarray.Find(What:=Me.AD1CAT3I.value, LookIn:=xlValues, LookAt:=xlWhole, SearchDirection:=xlPrevious, SearchOrder:=xlByRows)
@@ -966,7 +970,8 @@ If Me.AD1CAT3I.value <> "" Then
                                                 Me.AD1CAT3I.value = ""
                                                 Exit Sub
                                                 End If
-   
+
+
    If Me.Cat3AI.value = "" Or Me.Cat3AI.value = Null Then
       LibR = ThisWorkbook.Sheets("Library").Range("A64").value
       Me.LabelCATI.Caption = LibR
@@ -1042,12 +1047,13 @@ End If
 NewCAT = Me.AD2CAT3I.value
 If Me.AD2CAT3I.value <> "" Then
 
-   If Me.AD2CAT3I.value = "Dépense" Or Me.AD2CAT3I.value = "Income" Then
+   If Me.AD2CAT3I.value = "DÃ©pense" Or Me.AD2CAT3I.value = "Income" Then
    Me.AD2CAT3I.ForeColor = vbRed
    LibR = ThisWorkbook.Sheets("Library").Range("A62").value
    MsgBox (LibR), vbOK
    Exit Sub
    End If
+   
    
                                                 Set Sarray = REF.ListColumns("C224").DataBodyRange
                                                 On Error Resume Next
@@ -1058,6 +1064,7 @@ If Me.AD2CAT3I.value <> "" Then
                                                 Me.AD2CAT3I.value = ""
                                                 Exit Sub
                                                 End If
+   
    
    
    If Me.Cat3BI.value = "" Or Me.Cat3BI.value = Null Then
@@ -1607,9 +1614,9 @@ ThisWorkbook.Sheets("ControlChart").Range("CM14").NumberFormat = "# ##0.00 " & C
 ThisWorkbook.Sheets("ControlChart").Range("CM16").NumberFormat = "# ##0.00"
 ThisWorkbook.Sheets("ControlChart").Range("CN3").NumberFormat = "# ##0.00 " & CRY
 ThisWorkbook.Sheets("ControlChart").Range("CO4:CO5").NumberFormat = "# ##0.00 " & CRY
-DTEP.ListColumns("Stratégie1").DataBodyRange.NumberFormat = "# ##0 " & CRY
-DTEP.ListColumns("Stratégie2").DataBodyRange.NumberFormat = "# ##0 " & CRY
-DTEP.ListColumns("Stratégie3").DataBodyRange.NumberFormat = "# ##0 " & CRY
+DTEP.ListColumns("StratÃ©gie1").DataBodyRange.NumberFormat = "# ##0 " & CRY
+DTEP.ListColumns("StratÃ©gie2").DataBodyRange.NumberFormat = "# ##0 " & CRY
+DTEP.ListColumns("StratÃ©gie3").DataBodyRange.NumberFormat = "# ##0 " & CRY
 DTEP.ListColumns("TTEP").DataBodyRange(1, 1).NumberFormat = "# ##0 " & CRY
 DTEP.ListColumns("FI1").DataBodyRange.NumberFormat = "# ##0 " & CRY
 DTEP.ListColumns("FI2").DataBodyRange.NumberFormat = "# ##0 " & CRY
@@ -1742,13 +1749,16 @@ Me.Label14.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A187").value
 Me.LNFF.Caption = LibR
 Me.LNFFI.Caption = LibR
+LibR = ThisWorkbook.Sheets("Library").Range("A257").value
+Me.Special1.Caption = LibR
+Me.Special2.Caption = LibR
 
 
 Set tbCCY = ThisWorkbook.Sheets("WB_Data").ListObjects("tbCCY")
 CRY = tbCCY.ListColumns("Current").DataBodyRange(1, 1).value
 Me.ChoiceC.value = CRY
 Me.ChoiceL.value = tbCCY.ListColumns("ChoiceL").DataBodyRange(1, 1).value
-Set Cat2 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set Cat2 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set Cat2I = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
 Me.LPath.value = tbCCY.ListColumns("Path").DataBodyRange(2, 1).value
 Me.LFolder.value = tbCCY.ListColumns("Path").DataBodyRange(1, 1).value
@@ -1830,15 +1840,17 @@ End If
 
 GCAT = Me.GCAT2M.value
 GCAT = Replace(Replace(GCAT, " ", "_"), Chr(160), "_")
-If GCAT = "" Or GCAT = "Dépense" Then
+GCAT = Replace(GCAT, " ", "_")
+If GCAT = "" Or GCAT = "DÃ©pense" Then
 Me.GCAT2M.BorderStyle = fmBorderStyleSingle
 Me.GCAT2M.BorderColor = vbRed
-Exit Sub
+ER = 1
 End If
-Me.GCAT2M.value = GCAT
+
 If ER = 1 Then
 Exit Sub
 End If
+Me.GCAT2M.value = GCAT
 
    Set Sarray = Cat2.ListColumns("C21").DataBodyRange
    Set FRow = Sarray.Find(What:=GCAT, LookIn:=xlValues, LookAt:=xlWhole)
@@ -1905,7 +1917,7 @@ Me.Caption = LibR
     Next shp
 Me.GCAT2.value = ""
 Me.GCAT2M.value = ""
-Set Cat2 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set Cat2 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Me.Cat2A.RowSource = Cat2
 Me.Cat2B.RowSource = Cat2
 Me.GCAT2.RowSource = Cat2
@@ -1935,7 +1947,6 @@ End If
 
 GCAT = Me.GCAT2MI.value
 GCAT = Replace(Replace(GCAT, " ", "_"), Chr(160), "_")
-GCAT = Replace(GCAT, " ", "_")
 If GCAT = "" Or GCAT = "Income" Then
 Me.GCAT2MI.BorderStyle = fmBorderStyleSingle
 Me.GCAT2MI.BorderColor = vbRed
@@ -2036,7 +2047,6 @@ Me.Caption = LibR
         End If
     Next shp
 Me.GCAT2I.value = ""
-Me.GCAT2MI.value = ""
 Set Cat2I = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
 Me.Cat2AI.RowSource = Cat2I
 Me.Cat2BI.RowSource = Cat2I
@@ -2051,6 +2061,7 @@ Me.LabelIn3.ForeColor = &H808080
 Me.MousePointer = fmMousePointerDefault
 LibR = ThisWorkbook.Sheets("Library").Range("A40").value
 Me.Caption = LibR
+ThisWorkbook.Sheets("DashBoard").Activate
 Application.ScreenUpdating = True
 End Sub
 
@@ -2250,19 +2261,22 @@ Me.LNFF.Caption = LibR
 Me.LNFFI.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A211").value
 tbRefin.ListColumns("SuperCat").DataBodyRange(2, 1).value = LibR
+LibR = ThisWorkbook.Sheets("Library").Range("A257").value
+Me.Special1.Caption = LibR
+Me.Special2.Caption = LibR
 
 
 chineseText = ChrW(&H4E2D) & ChrW(&H6587)
 Select Case LangVal
-        Case "Français", "fr"
-            langCode = "[$-40C]mmmm" ' French (janv., févr., mars...)
+        Case "FranÃ§ais", "fr"
+            langCode = "[$-40C]mmmm" ' French (janv., fÃ©vr., mars...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
             Set Sarraym3 = tbLm.ListColumns(LangVal).DataBodyRange
         Case "English", "en"
             langCode = "[$-409]mmmm" ' English (Jan, Feb, Mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
             Set Sarraym3 = tbLm.ListColumns(LangVal).DataBodyRange
-        Case "Español", "es"
+        Case "EspaÃ±ol", "es"
             langCode = "[$-C0A]mmmm" ' Spanish (ene., feb., mar...)
             Set Sarraymmmm = tbLmm.ListColumns(LangVal).DataBodyRange
             Set Sarraym3 = tbLm.ListColumns(LangVal).DataBodyRange
@@ -2305,7 +2319,7 @@ Set pf = pt.PivotFields(pfString)
 y = 1
  For Each pi In pf.PivotItems
         For i = y To 12
-        Origin = Separate & tbLm.ListColumns("Français").DataBodyRange(i, 1).value & "]"
+        Origin = Separate & tbLm.ListColumns("FranÃ§ais").DataBodyRange(i, 1).value & "]"
         If pi.value = Origin Then
             NewV = tbLm.ListColumns(LangVal).DataBodyRange(i, 1).value
             pi.value = NewV ' Replace French month name with English

@@ -302,9 +302,7 @@ Sub CREDIT()
        extractedValue = Replace(Replace(extractedValue, " ", ""), Chr(160), "")
        extractedValue = Trim(extractedValue)
        extractedValue = Replace(extractedValue, localDec, altDec)
-         If vbaSep = "." Then
-            extractedValue = Replace(extractedValue, altDec, Application.International(xlDecimalSeparator))
-         End If
+         extractedValue = Replace(extractedValue, altDec, vbaSep)
          ExtractNumber = CDbl(extractedValue)
          A = 1
     Else
@@ -313,9 +311,7 @@ Sub CREDIT()
     extractedValue = Replace(Replace(extractedValue, " ", ""), Chr(160), "")
     extractedValue = Trim(extractedValue)
     extractedValue = Replace(extractedValue, localDec, altDec)
-    If vbaSep = "." Then
-    extractedValue = Replace(extractedValue, altDec, Application.International(xlDecimalSeparator))
-    End If
+    extractedValue = Replace(extractedValue, altDec, vbaSep)
     ExtractNumber = CDbl(extractedValue)
     End If
     If A = 1 Then
@@ -358,6 +354,13 @@ Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Data Entry")
     ws.Cells(i, "E").value = transactionMonth
     End If
     If ws.Cells(i, "C").value <> "" Then
+    ' Withdrawal and deposit on the same line: stop before anything is cleared
+    If ws.Cells(i, "D").value <> "" Then
+       LibR = ThisWorkbook.Sheets("Library").Range("A249").value
+       MsgBox (LibR), vbOK
+       ER = 1
+       Exit Sub
+    End If
     A = 0
     C = 0
     extractedValue = Replace(ws.Cells(i, "C").value, "$", "")
@@ -365,9 +368,7 @@ Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Data Entry")
        extractedValue = Replace(Replace(extractedValue, " ", ""), Chr(160), "")
        extractedValue = Trim(extractedValue)
        extractedValue = Replace(extractedValue, localDec, altDec)
-         If vbaSep = "." Then
-            extractedValue = Replace(extractedValue, altDec, Application.International(xlDecimalSeparator))
-         End If
+         extractedValue = Replace(extractedValue, altDec, vbaSep)
          ExtractNumber = CDbl(extractedValue)
     ws.Cells(i, "D").value = ""
     Else
@@ -380,9 +381,7 @@ Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Data Entry")
     extractedValue = Replace(Replace(extractedValue, " ", ""), Chr(160), "")
        extractedValue = Trim(extractedValue)
        extractedValue = Replace(extractedValue, localDec, altDec)
-         If vbaSep = "." Then
-            extractedValue = Replace(extractedValue, altDec, Application.International(xlDecimalSeparator))
-         End If
+         extractedValue = Replace(extractedValue, altDec, vbaSep)
          ExtractNumber = CDbl(extractedValue)
     ws.Cells(i, "C").value = ""
     Else

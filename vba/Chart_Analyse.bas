@@ -51,40 +51,40 @@ SeriesObjXY.Points(14).MarkerBackgroundColor = ThisWorkbook.Sheets("ControlChart
 End If
 ThisWorkbook.Sheets("DashBoard").Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 End Sub
-Sub Chart_Dépenses_Income_1()
+Sub Chart_DÃ©penses_Income_1()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Dépense_Income")
-If pt.CubeFields("[Measures].[%Dépenses/Income]").Position <> 1 Then
-pt.CubeFields("[Measures].[%Dépenses/Income]").Position = pt.CubeFields("[Measures].[%Dépenses/Income]").Position - 1
+Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("DÃ©pense_Income")
+If pt.CubeFields("[Measures].[%DÃ©penses/Income]").Position <> 1 Then
+pt.CubeFields("[Measures].[%DÃ©penses/Income]").Position = pt.CubeFields("[Measures].[%DÃ©penses/Income]").Position - 1
 End If
 End Sub
-Sub Chart_Dépenses_Income_2()
+Sub Chart_DÃ©penses_Income_2()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Dépense_Income")
-If pt.CubeFields("[Measures].[$Dépenses/Income]").Position <> 1 Then
-pt.CubeFields("[Measures].[$Dépenses/Income]").Position = pt.CubeFields("[Measures].[$Dépenses/Income]").Position - 1
+Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("DÃ©pense_Income")
+If pt.CubeFields("[Measures].[$DÃ©penses/Income]").Position <> 1 Then
+pt.CubeFields("[Measures].[$DÃ©penses/Income]").Position = pt.CubeFields("[Measures].[$DÃ©penses/Income]").Position - 1
 End If
 End Sub
-Sub Chart_Analyse_Dépenses_1()
+Sub Chart_Analyse_DÃ©penses_1()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Analyse_Dépenses")
-If pt.CubeFields("[Measures].[Analyse/Total dépense]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse/Total dépense]").Position = pt.CubeFields("[Measures].[Analyse/Total dépense]").Position - 1
+Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Analyse_DÃ©penses")
+If pt.CubeFields("[Measures].[Analyse/Total dÃ©pense]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse/Total dÃ©pense]").Position = pt.CubeFields("[Measures].[Analyse/Total dÃ©pense]").Position - 1
 End If
 End Sub
-Sub Chart_Analyse_Dépenses_2()
+Sub Chart_Analyse_DÃ©penses_2()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Analyse_Dépenses")
-If pt.CubeFields("[Measures].[Analyse/Catégorie]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse/Catégorie]").Position = pt.CubeFields("[Measures].[Analyse/Catégorie]").Position - 1
+Set pt = ThisWorkbook.Sheets("Analyse").PivotTables("Analyse_DÃ©penses")
+If pt.CubeFields("[Measures].[Analyse/CatÃ©gorie]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse/CatÃ©gorie]").Position = pt.CubeFields("[Measures].[Analyse/CatÃ©gorie]").Position - 1
 End If
 End Sub
 
 Sub ETDAappli()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DépenseT")
-If pt.CubeFields("[Measures].[Analyse/Total Dépenses]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse/Total Dépenses]").Position = pt.CubeFields("[Measures].[Analyse/Total Dépenses]").Position - 1
+Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DÃ©penseT")
+If pt.CubeFields("[Measures].[Analyse/Total DÃ©penses]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse/Total DÃ©penses]").Position = pt.CubeFields("[Measures].[Analyse/Total DÃ©penses]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").ETDA.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").ETDC.BackColor = -2147483633
 End If
@@ -92,9 +92,9 @@ End Sub
 
 Sub ETDAmodAppli()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DépenseTmod")
-If pt.CubeFields("[Measures].[Analyse modifiée*/Total Dépenses]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse modifiée*/Total Dépenses]").Position = pt.CubeFields("[Measures].[Analyse modifiée*/Total Dépenses]").Position - 1
+Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DÃ©penseTmod")
+If pt.CubeFields("[Measures].[Analyse modifiÃ©e*/Total DÃ©penses]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse modifiÃ©e*/Total DÃ©penses]").Position = pt.CubeFields("[Measures].[Analyse modifiÃ©e*/Total DÃ©penses]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").ETDAmod.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").ETDCmod.BackColor = -2147483633
 End If
@@ -102,9 +102,9 @@ End Sub
 
 Sub ETDCappli()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DépenseT")
-If pt.CubeFields("[Measures].[Analyse/Catégories]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse/Catégories]").Position = pt.CubeFields("[Measures].[Analyse/Catégories]").Position - 1
+Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DÃ©penseT")
+If pt.CubeFields("[Measures].[Analyse/CatÃ©gories]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse/CatÃ©gories]").Position = pt.CubeFields("[Measures].[Analyse/CatÃ©gories]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").ETDC.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").ETDA.BackColor = -2147483633
 End If
@@ -112,9 +112,9 @@ End Sub
 
 Sub ETDCmodAppli()
 Dim pt As PivotTable
-Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DépenseTmod")
-If pt.CubeFields("[Measures].[Analyse modifiée*/Catégorie]").Position <> 1 Then
-pt.CubeFields("[Measures].[Analyse modifiée*/Catégorie]").Position = pt.CubeFields("[Measures].[Analyse modifiée*/Catégorie]").Position - 1
+Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("DÃ©penseTmod")
+If pt.CubeFields("[Measures].[Analyse modifiÃ©e*/CatÃ©gorie]").Position <> 1 Then
+pt.CubeFields("[Measures].[Analyse modifiÃ©e*/CatÃ©gorie]").Position = pt.CubeFields("[Measures].[Analyse modifiÃ©e*/CatÃ©gorie]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").ETDCmod.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").ETDAmod.BackColor = -2147483633
 End If
@@ -123,8 +123,8 @@ End Sub
 Sub EDSDAappli()
 Dim pt As PivotTable
 Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("TEDS")
-If pt.CubeFields("[Measures].[$Dépenses/Salaire]").Position <> 1 Then
-pt.CubeFields("[Measures].[$Dépenses/Salaire]").Position = pt.CubeFields("[Measures].[$Dépenses/Salaire]").Position - 1
+If pt.CubeFields("[Measures].[$DÃ©penses/Salaire]").Position <> 1 Then
+pt.CubeFields("[Measures].[$DÃ©penses/Salaire]").Position = pt.CubeFields("[Measures].[$DÃ©penses/Salaire]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").EDSD.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").EDSP.BackColor = -2147483633
 End If
@@ -133,8 +133,8 @@ End Sub
 Sub EDSPAappli()
 Dim pt As PivotTable
 Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("TEDS")
-If pt.CubeFields("[Measures].[%Dépenses/Salaire]").Position <> 1 Then
-pt.CubeFields("[Measures].[%Dépenses/Salaire]").Position = pt.CubeFields("[Measures].[%Dépenses/Salaire]").Position - 1
+If pt.CubeFields("[Measures].[%DÃ©penses/Salaire]").Position <> 1 Then
+pt.CubeFields("[Measures].[%DÃ©penses/Salaire]").Position = pt.CubeFields("[Measures].[%DÃ©penses/Salaire]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").EDSP.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").EDSD.BackColor = -2147483633
 End If
@@ -142,8 +142,8 @@ End Sub
 Sub EDSDmodAappli()
 Dim pt As PivotTable
 Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("TEDSmod")
-If pt.CubeFields("[Measures].[$Dépense/Salaire(*Modifié)]").Position <> 1 Then
-pt.CubeFields("[Measures].[$Dépense/Salaire(*Modifié)]").Position = pt.CubeFields("[Measures].[$Dépense/Salaire(*Modifié)]").Position - 1
+If pt.CubeFields("[Measures].[$DÃ©pense/Salaire(*ModifiÃ©)]").Position <> 1 Then
+pt.CubeFields("[Measures].[$DÃ©pense/Salaire(*ModifiÃ©)]").Position = pt.CubeFields("[Measures].[$DÃ©pense/Salaire(*ModifiÃ©)]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").EDSDmod.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").EDSPmod.BackColor = -2147483633
 End If
@@ -152,8 +152,8 @@ End Sub
 Sub EDSPmodAappli()
 Dim pt As PivotTable
 Set pt = ThisWorkbook.Sheets("Extrap").PivotTables("TEDSmod")
-If pt.CubeFields("[Measures].[%Dépense/Salaire(*Modifié)]").Position <> 1 Then
-pt.CubeFields("[Measures].[%Dépense/Salaire(*Modifié)]").Position = pt.CubeFields("[Measures].[%Dépense/Salaire(*Modifié)]").Position - 1
+If pt.CubeFields("[Measures].[%DÃ©pense/Salaire(*ModifiÃ©)]").Position <> 1 Then
+pt.CubeFields("[Measures].[%DÃ©pense/Salaire(*ModifiÃ©)]").Position = pt.CubeFields("[Measures].[%DÃ©pense/Salaire(*ModifiÃ©)]").Position - 1
 ThisWorkbook.Sheets("Extrapolation").EDSPmod.BackColor = RGB(0, 255, 0)
 ThisWorkbook.Sheets("Extrapolation").EDSDmod.BackColor = -2147483633
 End If
@@ -172,9 +172,9 @@ Dim dataLabel As dataLabel
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series1 = chartObj.Chart.SeriesCollection("Stratégie 1")
-Set series2 = chartObj.Chart.SeriesCollection("Stratégie 2")
-Set series3 = chartObj.Chart.SeriesCollection("Stratégie 3")
+Set series1 = chartObj.Chart.SeriesCollection("StratÃ©gie 1")
+Set series2 = chartObj.Chart.SeriesCollection("StratÃ©gie 2")
+Set series3 = chartObj.Chart.SeriesCollection("StratÃ©gie 3")
 Set dataLabel = series1.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 
@@ -228,9 +228,9 @@ Dim dataLabel As dataLabel
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series1 = chartObj.Chart.SeriesCollection("Stratégie 1")
-Set series2 = chartObj.Chart.SeriesCollection("Stratégie 2")
-Set series3 = chartObj.Chart.SeriesCollection("Stratégie 3")
+Set series1 = chartObj.Chart.SeriesCollection("StratÃ©gie 1")
+Set series2 = chartObj.Chart.SeriesCollection("StratÃ©gie 2")
+Set series3 = chartObj.Chart.SeriesCollection("StratÃ©gie 3")
 Set dataLabel = series2.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 
@@ -281,9 +281,9 @@ Dim dataLabel As dataLabel
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series1 = chartObj.Chart.SeriesCollection("Stratégie 1")
-Set series2 = chartObj.Chart.SeriesCollection("Stratégie 2")
-Set series3 = chartObj.Chart.SeriesCollection("Stratégie 3")
+Set series1 = chartObj.Chart.SeriesCollection("StratÃ©gie 1")
+Set series2 = chartObj.Chart.SeriesCollection("StratÃ©gie 2")
+Set series3 = chartObj.Chart.SeriesCollection("StratÃ©gie 3")
 Set dataLabel = series3.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 
@@ -339,8 +339,8 @@ Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series1 = chartObj.Chart.SeriesCollection("Stratégie 1")
-Set series11 = chartObj.Chart.SeriesCollection("Stratégie1")
+Set series1 = chartObj.Chart.SeriesCollection("StratÃ©gie 1")
+Set series11 = chartObj.Chart.SeriesCollection("StratÃ©gie1")
 Set dataLabel = series1.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 Set SHStrat = ThisWorkbook.Sheets("DashBoard").Shapes("ShapeStrat11")
@@ -396,8 +396,8 @@ Dim FIRE As Double
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series2 = chartObj.Chart.SeriesCollection("Stratégie 2")
-Set series22 = chartObj.Chart.SeriesCollection("Stratégie2")
+Set series2 = chartObj.Chart.SeriesCollection("StratÃ©gie 2")
+Set series22 = chartObj.Chart.SeriesCollection("StratÃ©gie2")
 Set dataLabel = series2.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 Set SHStrat = ThisWorkbook.Sheets("DashBoard").Shapes("ShapeStrat22")
@@ -459,8 +459,8 @@ Dim FIRE As Double
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 Set chartObj = ThisWorkbook.Sheets("DashBoard").ChartObjects("Chart Strategique")
-Set series3 = chartObj.Chart.SeriesCollection("Stratégie 3")
-Set series33 = chartObj.Chart.SeriesCollection("Stratégie3")
+Set series3 = chartObj.Chart.SeriesCollection("StratÃ©gie 3")
+Set series33 = chartObj.Chart.SeriesCollection("StratÃ©gie3")
 Set dataLabel = series3.Points(2).dataLabel
 Set TbWEP = ThisWorkbook.Sheets("WB_Data").ListObjects("TbDataEP")
 Set SHStrat = ThisWorkbook.Sheets("DashBoard").Shapes("ShapeStrat33")
@@ -567,7 +567,7 @@ ThisWorkbook.Sheets("Data Base").Unprotect Password:=ThisWorkbook.Sheets("WB_Dat
 Set tbAn = ThisWorkbook.Sheets("WB_Data").ListObjects("Year")
 An = VBA.DateTime.Year(Date)
 
-                Set FRow = tbAn.ListColumns("Année").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+                Set FRow = tbAn.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                  On Error Resume Next
                  If Not FRow Is Nothing Then
                  Else
@@ -576,7 +576,7 @@ An = VBA.DateTime.Year(Date)
                  Select Case result
                         Case Is = vbYes
                         ANRow = tbAn.ListRows.Count
-                        tbAn.ListColumns("Année").DataBodyRange(ANRow + 1, 1).value = An
+                        tbAn.ListColumns("AnnÃ©e").DataBodyRange(ANRow + 1, 1).value = An
                         
                         Case Is = vbNo
                         ThisWorkbook.Sheets("WB_Data").Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
@@ -615,7 +615,7 @@ ThisWorkbook.Sheets("Data Base").Unprotect Password:=ThisWorkbook.Sheets("WB_Dat
 Set tbAn = ThisWorkbook.Sheets("WB_Data").ListObjects("Year")
 An = VBA.DateTime.Year(Date)
 
-                Set FRow = tbAn.ListColumns("Année").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
+                Set FRow = tbAn.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=An, LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False)
                  On Error Resume Next
                  If Not FRow Is Nothing Then
                  Else
@@ -624,7 +624,7 @@ An = VBA.DateTime.Year(Date)
                  Select Case result
                         Case Is = vbYes
                         ANRow = tbAn.ListRows.Count
-                        tbAn.ListColumns("Année").DataBodyRange(ANRow + 1, 1).value = An
+                        tbAn.ListColumns("AnnÃ©e").DataBodyRange(ANRow + 1, 1).value = An
                         
                         Case Is = vbNo
                         ThisWorkbook.Sheets("Data Entry").Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
@@ -717,7 +717,7 @@ Dim TbBudget As ListObject
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
 
-Set shp = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5829")
+Set shp = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5853")
 Set shpOV = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5437")
 Set shpBO1 = ThisWorkbook.Sheets("DashBoard").Shapes("OVALB1")
 Set TbBudget = ThisWorkbook.Sheets("WB_Data").ListObjects("Budget")
@@ -744,8 +744,8 @@ Dim TbBudget As ListObject
 
 Application.ScreenUpdating = False
 ThisWorkbook.Sheets("DashBoard").Unprotect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value
-Set shp = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5848")
-Set shpOV = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5438")
+Set shp = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5858")
+Set shpOV = ThisWorkbook.Sheets("DashBoard").Shapes("Group 5859")
 Set shpBO2 = ThisWorkbook.Sheets("DashBoard").Shapes("OVALB2")
 Set TbBudget = ThisWorkbook.Sheets("WB_Data").ListObjects("Budget")
 
@@ -779,8 +779,8 @@ result = MsgBox(LibR, vbYesNo)
             Set tb1 = ThisWorkbook.Sheets("Input").ListObjects("DataTable")
 
             tb1.DataBodyRange.Clear
-            tb1.ListColumns("Année").DataBodyRange(0 + 1, 1).value = "Exemple"
-            tb1.ListColumns("Année").DataBodyRange(1, 1).Font.color = RGB(255, 255, 255)
+            tb1.ListColumns("AnnÃ©e").DataBodyRange(0 + 1, 1).value = "Exemple"
+            tb1.ListColumns("AnnÃ©e").DataBodyRange(1, 1).Font.color = RGB(255, 255, 255)
             Set newDataBodyRange = tb1.ListRows(1).Range
             tb1.Resize tb1.Range.Resize(newDataBodyRange.Rows.Count + 1, newDataBodyRange.Columns.Count)
             ThisWorkbook.Sheets("Input").Protect Password:=ThisWorkbook.Sheets("WB_Data").ListObjects("TbHead").ListColumns("MP").DataBodyRange(1, 1).value

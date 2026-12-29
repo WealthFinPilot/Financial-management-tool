@@ -38,9 +38,7 @@ If Me.Montant.value = "" Then
    ER = 1
 Else
     VMontant = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    VMontant = Replace(VMontant, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VMontant = Replace(VMontant, altDec, vbaSep)
     VMontant = Trim(VMontant)
     If IsNumeric(VMontant) Then
         Cash = CDbl(VMontant)
@@ -49,6 +47,7 @@ Else
     ER = 1
     End If
 End If
+
 
 If Me.Year.value = "" Then
     Me.Year.BorderStyle = fmBorderStyleSingle
@@ -72,16 +71,16 @@ If ER = 1 Then
    Exit Sub
 End If
 
-If tbh.ListColumns("Max1").DataBodyRange(1, 1).value = 1 And tb.ListColumns("Année").DataBodyRange(1, 1).value = "Exemple" Then
+If tbh.ListColumns("Max1").DataBodyRange(1, 1).value = 1 And tb.ListColumns("AnnÃ©e").DataBodyRange(1, 1).value = "Exemple" Then
    Rows = 1
-   tb.ListColumns("Année").DataBodyRange(1, 1).Font.color = vbBlack
+   tb.ListColumns("AnnÃ©e").DataBodyRange(1, 1).Font.color = vbBlack
 Else
    Rows = tbh.ListColumns("Max1").DataBodyRange(1, 1).value + 1
 End If
 
 If Me.Year.value <> "" And Me.Mois.ListIndex >= 0 And Me.Cat_1.ListIndex >= 0 And Me.Cat_2.ListIndex >= 0 And Me.Cat_3.ListIndex >= 0 Then
 
-   tb.ListColumns("Année").DataBodyRange(Rows, 1).value = Me.Year.value
+   tb.ListColumns("AnnÃ©e").DataBodyRange(Rows, 1).value = Me.Year.value
    tb.ListColumns("Mois").DataBodyRange(Rows, 1).value = Me.Mois.value
    tb.ListColumns("Cat_1").DataBodyRange(Rows, 1).value = Me.Cat_1.value
    tb.ListColumns("Cat_2").DataBodyRange(Rows, 1).value = Me.Cat_2.value
@@ -252,14 +251,14 @@ End Sub
 Private Sub Cancel_Click()
 
 Rows = tbh.ListColumns("Max1").DataBodyRange(1, 1).value
-If tb.ListColumns("Année").DataBodyRange(1, 1).value <> "Exemple" Then
+If tb.ListColumns("AnnÃ©e").DataBodyRange(1, 1).value <> "Exemple" Then
    
 Set rng = tb.ListRows(Rows).Range
 rng.Delete
 Me.PPA.value = ""
 If Rows = 1 Then
 Me.Last_Cash.Caption = "---"
-   tb.ListColumns("Année").Range(2, 1).value = "Exemple"
+   tb.ListColumns("AnnÃ©e").Range(2, 1).value = "Exemple"
 Else
 
 Rows = Rows - 1
@@ -290,7 +289,7 @@ Me.Add.Caption = LibR
 If CatB1 = "" Then
 Me.Test.Caption = ""
 ElseIf CatB1 = Expense Then
-CatB1 = "Dépense"
+CatB1 = "DÃ©pense"
 Me.Test.Enabled = True
 LibR = ThisWorkbook.Sheets("Library").Range("A246").value
 Me.Test.Caption = LibR
@@ -460,7 +459,7 @@ Set helperRange = ThisWorkbook.Sheets("Input").Range("Z1:Z" & ThisWorkbook.Sheet
     End If
           If Me.PPA.ListIndex + 1 = Me.PPA.ListCount Then
           Rows = tbh.ListColumns("Max1").DataBodyRange(1, 1).value
-               If tb.ListColumns("Année").DataBodyRange(1, 1).value = "Exemple" Then
+               If tb.ListColumns("AnnÃ©e").DataBodyRange(1, 1).value = "Exemple" Then
                Exit Sub
                End If
    
@@ -469,7 +468,7 @@ Set helperRange = ThisWorkbook.Sheets("Input").Range("Z1:Z" & ThisWorkbook.Sheet
           Me.PPA.value = ""
              If Rows = 1 Then
              Me.Last_Cash.Caption = "---"
-             tb.ListColumns("Année").Range(2, 1).value = "Exemple"
+             tb.ListColumns("AnnÃ©e").Range(2, 1).value = "Exemple"
              Else
 
              Rows = Rows - 1
@@ -510,7 +509,7 @@ Set helperRange = ThisWorkbook.Sheets("Input").Range("Y1:Y" & ThisWorkbook.Sheet
     End If
     selectedRow = selectedRow
     tb.ListColumns("Check").DataBodyRange(selectedRow, 1).value = 4
-    V1 = tb.ListColumns("Année").DataBodyRange(selectedRow, 1).value
+    V1 = tb.ListColumns("AnnÃ©e").DataBodyRange(selectedRow, 1).value
     V2 = tb.ListColumns("Mois").DataBodyRange(selectedRow, 1).value
     V3 = tb.ListColumns("Cat_1").DataBodyRange(selectedRow, 1).value
     V4 = tb.ListColumns("Cat_2").DataBodyRange(selectedRow, 1).value
@@ -518,7 +517,7 @@ Set helperRange = ThisWorkbook.Sheets("Input").Range("Y1:Y" & ThisWorkbook.Sheet
     V6 = tb.ListColumns("Montant").DataBodyRange(selectedRow, 1).value
     V6 = V6 * (-1)
     Last_Row = tb.ListRows.Count + 1
-    tb.ListColumns("Année").DataBodyRange(Last_Row, 1).value = V1
+    tb.ListColumns("AnnÃ©e").DataBodyRange(Last_Row, 1).value = V1
     tb.ListColumns("Mois").DataBodyRange(Last_Row, 1).value = V2
     tb.ListColumns("Cat_1").DataBodyRange(Last_Row, 1).value = V3
     tb.ListColumns("Cat_2").DataBodyRange(Last_Row, 1).value = V4
@@ -666,6 +665,7 @@ Me.PPA.value = ""
 End If
 End Sub
 
+
 Private Sub Montant_Change()
 Me.Montant.BorderStyle = fmBorderStyleNone
 Me.Montant.ForeColor = vbWhite
@@ -700,7 +700,7 @@ On Error Resume Next
     On Error GoTo 0
 
     ' Determine the starting row
-    If Not emptyCells Is Nothing And tb.ListColumns("Année").DataBodyRange.Cells(1, 1).value <> "Exemple" Then
+    If Not emptyCells Is Nothing And tb.ListColumns("AnnÃ©e").DataBodyRange.Cells(1, 1).value <> "Exemple" Then
         Set FindFirstEmptyCellInColumn = emptyCells.Cells(1)
         EndE = FindFirstEmptyCellInColumn.Row - 2
     Else
@@ -725,7 +725,7 @@ On Error Resume Next
     ' Populate arrays
     arrIndex = 1
     For i = Start To EndE
-        dataArray1(arrIndex) = tb.DataBodyRange.Cells(i, tb.ListColumns("Année").Index).value
+        dataArray1(arrIndex) = tb.DataBodyRange.Cells(i, tb.ListColumns("AnnÃ©e").Index).value
         dataArray2(arrIndex) = tb.DataBodyRange.Cells(i, tb.ListColumns("Mois").Index).value
         dataArray3(arrIndex) = tb.DataBodyRange.Cells(i, tb.ListColumns("Cat_1").Index).value
         dataArray4(arrIndex) = tb.DataBodyRange.Cells(i, tb.ListColumns("Cat_2").Index).value
@@ -773,9 +773,7 @@ If Me.Montant.value = "" Then
    ER = 1
 Else
     VMontant = Replace(Me.Montant.value, localDec, altDec)
-    If vbaSep = "." Then
-    VMontant = Replace(VMontant, altDec, Application.International(xlDecimalSeparator))
-    End If
+    VMontant = Replace(VMontant, altDec, vbaSep)
     VMontant = Trim(VMontant)
     If IsNumeric(VMontant) Then
         Cash = CDbl(VMontant)
@@ -811,7 +809,7 @@ If ER = 1 Then
 End If
     
 If Me.Year.value <> "" And Me.Mois.ListIndex >= 0 And Me.Cat_1.ListIndex >= 0 And Me.Cat_2.ListIndex >= 0 And Me.Cat_3.ListIndex >= 0 Then
-   tb.ListColumns("Année").DataBodyRange(Rows, 1).value = Me.Year.value
+   tb.ListColumns("AnnÃ©e").DataBodyRange(Rows, 1).value = Me.Year.value
    tb.ListColumns("Mois").DataBodyRange(Rows, 1).value = Me.Mois.value
    tb.ListColumns("Cat_1").DataBodyRange(Rows, 1).value = Me.Cat_1.value
    tb.ListColumns("Cat_2").DataBodyRange(Rows, 1).value = Me.Cat_2.value
@@ -981,8 +979,9 @@ SetUserFormBorderColor Me, RGB(0, 0, 0)
     Else
         altDec = "."
     End If
-    
+
 vbaSep = Mid$(Format(1.1, "0.0"), 2, 1)
+
 
 Me.Cat_1.ListIndex = -1
 AUTO1 = 0
@@ -995,7 +994,7 @@ Me.LCAT2.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A54").value
 Me.LCAT3.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A99").value
-Me.Fermer.Caption = LibR
+Me.FERMER.Caption = LibR
 LibR = ThisWorkbook.Sheets("Library").Range("A100").value
 Me.CommandDelete.Caption = LibR
 Me.CommandHDelete.Caption = LibR
@@ -1046,7 +1045,7 @@ Me.Additional.Caption = Chr(43)
 Savings = ThisWorkbook.Sheets("WB_Data").ListObjects("Income").ListColumns("C22").DataBodyRange(2, 1).value
 A = 0
 
-   If tb.ListColumns("Année").DataBodyRange(1, 1).value <> "Exemple" Then
+   If tb.ListColumns("AnnÃ©e").DataBodyRange(1, 1).value <> "Exemple" Then
       Me.Last_Cash.Caption = tb.ListColumns("Montant").DataBodyRange(Rows, 1).value
       Rows = Rows + 1
    ElseIf Rows = 0 Then
@@ -1061,7 +1060,7 @@ On Error Resume Next
     On Error GoTo 0
 
     ' Determine the starting row
-    If Not emptyCells Is Nothing And tb.ListColumns("Année").DataBodyRange.Cells(1, 1).value <> "Exemple" Then
+    If Not emptyCells Is Nothing And tb.ListColumns("AnnÃ©e").DataBodyRange.Cells(1, 1).value <> "Exemple" Then
         Set FindFirstEmptyCellInColumn = emptyCells.Cells(1)
         Start = FindFirstEmptyCellInColumn.Row
     Else
@@ -1090,7 +1089,7 @@ On Error Resume Next
         If tb.ListColumns("Check").DataBodyRange(i - 1, 1).value = 3 Then
         dataMaster(arrIndex) = "Deleted"
         Else
-        dataArray1(arrIndex) = tb.DataBodyRange.Cells(i - tb.DataBodyRange.Row + 1, tb.ListColumns("Année").Index).value
+        dataArray1(arrIndex) = tb.DataBodyRange.Cells(i - tb.DataBodyRange.Row + 1, tb.ListColumns("AnnÃ©e").Index).value
         dataArray2(arrIndex) = Left(tb.DataBodyRange.Cells(i - tb.DataBodyRange.Row + 1, tb.ListColumns("Mois").Index).value, 3)
         dataArray5(arrIndex) = tb.DataBodyRange.Cells(i - tb.DataBodyRange.Row + 1, tb.ListColumns("Cat_3").Index).value
         dataArray6(arrIndex) = tb.DataBodyRange.Cells(i - tb.DataBodyRange.Row + 1, tb.ListColumns("Montant").Index).value
@@ -1101,7 +1100,7 @@ On Error Resume Next
         End If
         arrIndex = arrIndex + 1
     Next i
-  
+    
     ' Clear any existing data
     ThisWorkbook.Sheets("Input").Range("Z1:Z" & ThisWorkbook.Sheets("Input").Rows.Count).ClearContents
 
@@ -1109,7 +1108,7 @@ On Error Resume Next
     For i = LBound(dataMaster) To UBound(dataMaster)
         ThisWorkbook.Sheets("Input").Cells(i, 26).value = dataMaster(i)
     Next i
-
+    
     ' Set the range for RowSource
     Set helperRange = ThisWorkbook.Sheets("Input").Range("Z1:Z" & UBound(dataMaster))
 

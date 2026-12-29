@@ -1,6 +1,6 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} AddCat 
-   Caption         =   "Ajouter une sous catégorie."
+   Caption         =   "Ajouter une sous catÃ©gorie."
    ClientHeight    =   3040
    ClientLeft      =   112
    ClientTop       =   448
@@ -34,7 +34,7 @@ Me.Cat3.BorderColor = vbRed
 Else
 BtnName = Me.Cat2.Caption
 Set tbcat11 = ThisWorkbook.Sheets("WB_Data").ListObjects("Income")
-Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("Dépense")
+Set tbcat12 = ThisWorkbook.Sheets("WB_Data").ListObjects("DÃ©pense")
 Set tbcat2 = ThisWorkbook.Sheets("WB_Data").ListObjects(BtnName)
 Set REF = ThisWorkbook.Sheets("WB_Data").ListObjects("Refund")
 i = 0
@@ -55,7 +55,7 @@ dataArr2 = rng12.value
     i = 0
     
     If A = 1 Then
-    Cat10 = "Dépense"
+    Cat10 = "DÃ©pense"
     Else
             For i = LBound(dataArr1, 1) To UBound(dataArr1, 1)
                     If BtnName = dataArr1(i, 1) Then

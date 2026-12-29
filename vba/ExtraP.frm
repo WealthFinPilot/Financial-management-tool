@@ -1,6 +1,6 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} ExtraP 
-   Caption         =   "Commencer l'extrapolation des données:"
+   Caption         =   "Commencer l'extrapolation des donnÃ©es:"
    ClientHeight    =   5620
    ClientLeft      =   112
    ClientTop       =   448
@@ -27,7 +27,7 @@ Set tbMonth = ThisWorkbook.Sheets("WB_Data").ListObjects("Month")
 Set tbline = ThisWorkbook.Sheets("WB_Data").ListObjects("Data_Line")
 Year = Me.An.value
 On Error Resume Next
-Set FRow = tbline.ListColumns("Année").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
+Set FRow = tbline.ListColumns("AnnÃ©e").DataBodyRange.Find(What:=Year, LookIn:=xlValues, LookAt:=xlWhole)
            
     If Not FRow Is Nothing Then
             YRow = FRow.Row - tbline.DataBodyRange.Row + 1
